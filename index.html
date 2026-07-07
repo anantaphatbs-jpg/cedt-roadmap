@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEDT Roadmap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 10 12 5 2 10l10 5 10-5Z'/%3E%3Cpath d='M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5'/%3E%3C/svg%3E">
+<meta name="description" content="Roadmap หลักสูตร CEDT ปี 1 เทอม 1 พร้อม checklist รายวิชา">
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg-soft:#141414;
+  --card:#141414;
+  --card-hover:#1e1e1e;
+  --text:#eaeaea;
+  --sub:#8a8a8a;
+  --line:#2a2a2a;
+  --locked:#242424;
+  --locked-text:#666666;
+  --accent:#3b82f6;
+  --accent-soft:rgba(59,130,246,0.14);
+  --start:#facc15;
+  --start-soft:rgba(250,204,21,0.12);
+  --done:#22c55e;
+  --done-soft:rgba(34,197,94,0.14);
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{ margin:0; padding:0; }
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  padding:40px 20px 90px;
+}
+.wrap{ max-width:760px; margin:0 auto; }
+
+.eyebrow{
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--sub); margin-bottom:10px; display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{ content:'//'; color:var(--accent); }
+
+h1{
+  font-size:1.7rem; font-weight:700; letter-spacing:-0.01em; margin:0 0 10px;
+  text-wrap:balance;
+}
+.lede{ color:var(--sub); font-size:0.95rem; line-height:1.65; margin-bottom:36px; max-width:62ch; }
+.lede b{ color:var(--text); }
+
+/* ---------- trunk / node list (home + y11) ---------- */
+.trunk{ position:relative; padding-left:44px; margin-bottom:44px; }
+.trunk::before{
+  content:''; position:absolute; left:19px; top:8px; bottom:8px; width:2px;
+  background:linear-gradient(var(--accent), var(--line) 40%, var(--line));
+}
+.node{ position:relative; margin-bottom:16px; }
+.node::before{
+  content:''; position:absolute; left:-32px; top:22px; width:14px; height:14px; border-radius:50%;
+  background:var(--card); border:2px solid var(--line);
+}
+.node.active::before{ border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
+.node.done::before{ background:var(--done); border-color:var(--done); }
+
+.node-card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  transition:background 0.15s, border-color 0.15s, transform 0.15s;
+}
+button.node-card{ width:100%; text-align:left; font:inherit; color:inherit; cursor:pointer; appearance:none; }
+button.node-card:hover{ background:var(--card-hover); border-color:var(--accent); transform:translateX(2px); }
+button.node-card:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.node-card.locked{ opacity:0.55; cursor:default; }
+.node-card.locked:hover{ transform:none; border-color:var(--line); background:var(--card); }
+
+.node-main{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.node-title{ font-weight:600; font-size:0.98rem; }
+.node-code{ font-family:var(--font-mono); font-size:0.7rem; color:var(--sub); }
+.tag{
+  font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase;
+  padding:3px 8px; border-radius:5px; flex:0 0 auto;
+}
+.tag.start{ background:var(--start-soft); color:var(--start); }
+.tag.locked{ background:rgba(120,120,120,0.12); color:var(--locked-text); }
+.chev{ color:var(--sub); font-size:1.1rem; flex:0 0 auto; }
+
+.branch-label{ font-size:0.78rem; color:var(--sub); margin:20px 0 12px 0; }
+.branch-row{ display:flex; flex-direction:column; gap:10px; }
+.branch-row .node-card{ padding:12px 16px; }
+
+/* ---------- course detail view ---------- */
+.back-btn{
+  display:inline-flex; align-items:center; gap:6px; background:none; border:1px solid var(--line);
+  color:var(--sub); font-family:var(--font-body); font-size:0.85rem; padding:7px 14px; border-radius:999px;
+  cursor:pointer; margin-bottom:24px;
+}
+.back-btn:hover{ border-color:var(--accent); color:var(--text); }
+
+.progress-wrap{ margin-bottom:32px; }
+.progress-top{ display:flex; justify-content:space-between; font-size:0.8rem; color:var(--sub); margin-bottom:8px; }
+.progress-top b{ color:var(--text); font-family:var(--font-mono); }
+.progress-track{ height:8px; border-radius:999px; background:var(--locked); overflow:hidden; }
+.progress-fill{ height:100%; background:linear-gradient(90deg, var(--accent), var(--done)); width:0%; transition:width 0.3s; }
+
+.group-header{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+  color:var(--sub); margin:22px 0 12px; padding-left:36px; }
+.group-header:first-child{ margin-top:0; }
+
+.steps{ position:relative; padding-left:36px; }
+.steps::before{ content:''; position:absolute; left:11px; top:6px; bottom:6px; width:2px; background:var(--line); }
+.step{ position:relative; margin-bottom:10px; }
+.step-btn{
+  width:100%; text-align:left; display:flex; align-items:flex-start; gap:12px; font:inherit; color:inherit;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 16px; cursor:pointer;
+  appearance:none; transition:background 0.15s,border-color 0.15s;
+}
+.step-btn:hover{ border-color:var(--accent); }
+.step-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.check{
+  flex:0 0 auto; width:20px; height:20px; border-radius:6px; border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+  font-size:0.72rem; color:transparent; background:var(--bg-soft);
+}
+.step.done .check{ background:var(--done); border-color:var(--done); color:var(--bg); }
+.step.done .step-title{ color:var(--sub); text-decoration:line-through; text-decoration-color:var(--line); }
+.step-num{ position:absolute; left:-36px; top:15px; width:22px; height:22px; border-radius:50%; background:var(--bg-soft);
+  border:2px solid var(--line); font-family:var(--font-mono); font-size:0.62rem; display:flex; align-items:center;
+  justify-content:center; color:var(--sub); }
+.step.done .step-num{ border-color:var(--done); color:var(--done); }
+.step-body{ flex:1; }
+.step-title{ font-weight:600; font-size:0.92rem; margin-bottom:2px; }
+.step-sub{ font-size:0.78rem; color:var(--sub); }
+
+.detail-note{
+  margin-top:36px; background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 18px; font-size:0.83rem; color:var(--sub); line-height:1.6;
+}
+.detail-note b{ color:var(--text); }
+.detail-note a{ color:var(--accent); }
+.resources{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.resources a{
+  font-size:0.78rem; text-decoration:none; color:var(--text); background:var(--bg-soft);
+  border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+}
+.resources a:hover{ border-color:var(--accent); }
+
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:32px; }
+.stat-card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.stat-num{ font-family:var(--font-mono); font-size:1.3rem; font-weight:700; color:var(--text); }
+.stat-label{ font-size:0.76rem; color:var(--sub); margin-top:2px; }
+
+.advanced{ margin-top:20px; border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:var(--card); }
+.advanced-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.advanced-head .pin{ color:var(--start); font-size:0.9rem; }
+.advanced h3{ margin:0; font-size:0.95rem; }
+.advanced p{ margin:0 0 12px; color:var(--sub); font-size:0.85rem; line-height:1.6; }
+.advanced .resources a{ background:var(--bg-soft); }
+
+/* ---------- home view ---------- */
+.term-card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  transition:background 0.15s, border-color 0.15s, transform 0.15s;
+}
+button.term-card{ all:unset; display:block; box-sizing:border-box; width:100%; cursor:pointer; font:inherit; color:inherit;
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  transition:background 0.15s, border-color 0.15s, transform 0.15s; }
+button.term-card:hover{ background:var(--card-hover); border-color:var(--accent); transform:translateX(2px); }
+button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.term-card.locked{ opacity:0.55; }
+.term-card-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.term-card-title{ font-weight:600; font-size:0.98rem; }
+.pill-list{ display:flex; flex-wrap:wrap; gap:6px; }
+.pill{ font-size:0.72rem; color:var(--sub); background:var(--bg-soft); border:1px solid var(--line); border-radius:6px; padding:3px 9px; }
+
+.two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
+@media (max-width:560px){ .two-col{ grid-template-columns:1fr; } }
+
+#view-y11, #view-course{ display:none; }
+
+.node-icon{ flex:0 0 auto; width:22px; height:22px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
+.node-icon svg{ width:100%; height:100%; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===================== HOME VIEW ===================== -->
+  <div id="view-home">
+    <div class="eyebrow">CEDT · หลักสูตรเต็ม</div>
+    <h1 style="display:flex; align-items:center; gap:10px;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+      CEDT Roadmap
+    </h1>
+    <p class="lede">
+      หลักสูตร 3.5 ปี 124 หน่วยกิต — กดที่เทอมเพื่อดู roadmap ละเอียด ตอนนี้เปิดใช้งานแล้วแค่
+      <b>ปี 1 เทอม 1</b> ส่วนเทอมอื่นกำลังทยอยเติมเนื้อหา
+    </p>
+
+    <div class="trunk">
+      <div class="node active">
+        <button class="term-card" onclick="showView('y11')">
+          <div class="term-card-head">
+            <span class="term-card-title">ปี 1 เทอม 1</span>
+            <span class="tag start">เริ่มที่นี่</span>
+          </div>
+          <div class="pill-list">
+            <span class="pill">Computer Programming</span>
+            <span class="pill">Data Structures &amp; Algorithms</span>
+            <span class="pill">Discrete Structures</span>
+            <span class="pill">Digital Computer Logic</span>
+            <span class="pill">Intro to CEDT</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="node">
+        <div class="term-card locked">
+          <div class="term-card-head"><span class="term-card-title">ปี 1 เทอม 2</span><span class="tag locked">ยังไม่เปิด</span></div>
+          <div class="pill-list">
+            <span class="pill">Programming Methodology</span>
+            <span class="pill">Database Systems</span>
+            <span class="pill">SW Dev Practice (Backend)</span>
+            <span class="pill">SW Dev Practice II (Frontend)</span>
+            <span class="pill">Software Engineer + Lab</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="node">
+        <div class="term-card locked">
+          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 1</span><span class="tag locked">ยังไม่เปิด</span></div>
+          <div class="pill-list">
+            <span class="pill">CE Mathematics I &amp; II</span>
+            <span class="pill">Embedded System</span>
+            <span class="pill">Essential English for CEDT</span>
+            <span class="pill">Data Science &amp; Data Eng</span>
+            <span class="pill">Statistics for CE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="node">
+        <div class="term-card locked">
+          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 2</span><span class="tag locked">ยังไม่เปิด</span></div>
+          <div class="pill-list">
+            <span class="pill">AI &amp; Machine Learning</span>
+            <span class="pill">Communication &amp; Presentation</span>
+            <span class="pill">Computer Network</span>
+            <span class="pill">Operating System</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="node">
+        <div class="term-card locked">
+          <div class="term-card-head"><span class="term-card-title">ปี 3 เทอม 1</span><span class="tag locked">ยังไม่เปิด</span></div>
+          <div class="pill-list">
+            <span class="pill">Technical Writing</span>
+            <span class="pill">(วิชาอื่นยังไม่มีเอกสาร)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="stat-card">
+        <div class="stat-num">124</div>
+        <div class="stat-label">หน่วยกิตรวมตลอดหลักสูตร (3.5 ปี)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">GPAX ≥ 3.60</div>
+        <div class="stat-label">เกณฑ์เกียรตินิยมอันดับ 1 (ต้องจบใน 3.5 ปี ไม่มี U/F)</div>
+      </div>
+    </div>
+
+    <div class="detail-note" style="margin-top:20px;">
+      <b>หมายเหตุ:</b> สร้างโดย Jzct + Claude เนื้อหาอาจมีความผิดพลาดหรือคลาดเคลื่อนได้ — ข้อมูลรวมจากสไลด์ "Ovenbreak" + "CEDT Starter Kit" + Academic Handbook ที่รุ่นพี่ CEDT แชร์ให้ ไม่ใช่ประกาศทางการของภาควิชา
+      <div class="resources">
+        <a href="https://drive.google.com/drive/folders/18E1jyLSKdVcr2hfa_3EL-jALdV52YBmH" target="_blank">📁 Ovenbreak folder</a>
+        <a href="https://drive.google.com/drive/u/1/folders/1uziX21XRAi0iA-7w5d19SV9p0CIXzg0m" target="_blank">📁 CEDT Starter Kit</a>
+        <a href="https://docs.google.com/document/d/1KgNWpywI_scMpk0pnrUtcWoSQZdjV45CPUopnUUlm_Y/edit" target="_blank">📄 Academic Handbook</a>
+        <a href="https://www.cp.eng.chula.ac.th/cedt" target="_blank">🏛️ เว็บภาควิชา CEDT</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Y1/1 VIEW ===================== -->
+  <div id="view-y11">
+    <button class="back-btn" onclick="showView('home')">← กลับหน้าแรก</button>
+    <div class="eyebrow">CEDT · ปี 1 เทอม 1</div>
+    <h1>Y1/1 Roadmap</h1>
+    <p class="lede">
+      5 วิชาของเทอมแรก เรียงตามลำดับที่ควรโฟกัส — กดที่วิชาเพื่อดู checklist หัวข้อย่อยด้านใน
+      <br><b>Computer Programming</b> ควรเริ่มก่อน เพราะวิชาอื่นในสายเดียวกันต่อยอดจากตรงนี้
+    </p>
+
+    <div class="trunk">
+      <div class="node active">
+        <button class="node-card" onclick="showCourse('cp')">
+          <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <div class="node-main">
+            <span class="node-title">Computer Programming</span>
+            <span class="node-code">2110104</span>
+          </div>
+          <span class="tag start">เริ่มที่นี่</span>
+        </button>
+      </div>
+
+      <div class="node">
+        <button class="node-card" onclick="showCourse('dsa')">
+          <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <div class="node-main">
+            <span class="node-title">Data Structures and Algorithms</span>
+            <span class="node-code">2110328</span>
+          </div>
+          <span class="chev">›</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="branch-label">เรียนคู่ขนานได้ทุกเมื่อ — ไม่ผูกกับวิชาข้างบน</div>
+    <div class="branch-row">
+      <button class="node-card" onclick="showCourse('ds')">
+        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><circle cx="15" cy="9" r="7" opacity="0.5"/></svg></span>
+        <div class="node-main"><span class="node-title">Discrete Structures</span><span class="node-code">2110204</span></div>
+        <span class="chev">›</span>
+      </button>
+      <button class="node-card" onclick="showCourse('dcl')">
+        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+        <div class="node-main"><span class="node-title">Digital Computer Logic</span><span class="node-code">2110252</span></div>
+        <span class="chev">›</span>
+      </button>
+      <button class="node-card" onclick="showCourse('intro')">
+        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+        <div class="node-main"><span class="node-title">Introduction to CEDT</span><span class="node-code">2110222</span></div>
+        <span class="chev">›</span>
+      </button>
+    </div>
+
+    <div class="detail-note">
+      <b>หมายเหตุ:</b> ตามหลักสูตรทางการไม่มีข้อบังคับเรื่องลำดับก่อนหลัง แต่ลำดับนี้อิงจากเนื้อหาจริง
+    </div>
+  </div>
+
+  <!-- ===================== GENERIC COURSE DETAIL VIEW ===================== -->
+  <div id="view-course">
+    <button class="back-btn" onclick="showView('y11')">← กลับไป Y1/1</button>
+    <div class="eyebrow" id="course-eyebrow"></div>
+    <h1 id="course-title"></h1>
+    <p class="lede" id="course-lede"></p>
+
+    <div class="stat-grid" id="course-stats"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-top"><span>ความคืบหน้า</span><b id="progress-label">0 / 0</b></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div id="steps-container"></div>
+
+    <div class="detail-note" id="course-note"></div>
+    <div class="advanced" id="course-advanced" style="display:none;">
+      <div class="advanced-head"><span class="pin">★</span><h3>ถ้าคิดว่าเนื้อหานี้ง่ายไปแล้ว</h3></div>
+      <p>
+        ลองเช็คระดับจริงแบบนี้: ทำ <b>Final เก่า</b> (ลิงก์ด้านบน) แบบจับเวลา ~2-3 ชม. ถ้าทำได้สบาย ๆ ค่อยไปวัดกับสนามระดับโลก —
+        ถ้ายังทำ Div.2 C ไม่ได้ แปลว่ายังไม่ต้องรีบไปเรียนเนื้อหาซ้ำ แค่ฝึกโจทย์ยากขึ้นแทน
+      </p>
+      <div class="resources">
+        <a href="https://codeforces.com/problemset?tags=implementation" target="_blank">⚔️ Codeforces (Div.2 A-C)</a>
+        <a href="https://atcoder.jp/contests/abs" target="_blank">🎌 AtCoder Beginner Selection</a>
+        <a href="https://leetcode.com/problemset/" target="_blank">🧩 LeetCode</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var COURSES = {
+
+  cp: {
+    code: "2110104",
+    title: "Computer Programming",
+    lede: "ลำดับหัวข้อจากสไลด์และ syllabus จริงใน CEDT Starter Kit (ปี 2024) — ติ๊กหัวข้อที่อ่าน/ฝึกแล้วเพื่อไล่ตามความคืบหน้า",
+    stats: [
+      { num: "4 ข้อ", label: "Midterm / Final (ปี 2024-2025)" },
+      { num: "S 60 / S* 80", label: "เกณฑ์เกรด (Quiz10+Midterm35+Final55)" },
+      { num: "154", label: "โจทย์ฝึกใน Grader โฟลเดอร์ (แยกตามหัวข้อ)" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Intro", sub: "ปฐมนิเทศวิชา ภาพรวมภาษาและเครื่องมือที่ใช้" },
+      { title: "Expression & String", sub: "นิพจน์ ตัวแปร และสตริงเบื้องต้น" },
+      { title: "If", sub: "เงื่อนไขและการตัดสินใจ" },
+      { title: "Loop", sub: "การวนซ้ำ + Input/Loop Patterns" },
+      { title: "Special Data Representation", sub: "การแทนข้อมูลรูปแบบพิเศษ" },
+      { title: "Special Function / Basic Function", sub: "การเขียนและเรียกใช้ฟังก์ชัน" },
+      { title: "Array", sub: "อาเรย์และการจัดการชุดข้อมูล" },
+      { title: "String & File", sub: "การจัดการสตริงขั้นสูงและไฟล์" },
+      { title: "Tuple & Pair", sub: "โครงสร้างข้อมูลคู่/กลุ่มค่า" },
+      { title: "Vector", sub: "โครงสร้างข้อมูลแบบไดนามิก" },
+      { title: "Set", sub: "เซตและการดำเนินการของเซต" },
+      { title: "Map", sub: "โครงสร้างข้อมูลแบบ key-value" },
+      { title: "Recursive", sub: "การเรียกฟังก์ชันซ้ำตัวเอง" }
+    ] } ],
+    note:
+      'ลำดับไฟล์สไลด์และ Course Syllabus จากโฟลเดอร์ Computer Programming ใน CEDT Starter Kit ปีก่อนหน้า เนื้อหาจริงของรุ่น 04 อาจสลับลำดับหรือเพิ่ม/ตัดหัวข้อเล็กน้อย — ใช้เป็นแนวทางเตรียมตัวคร่าว ๆ<br><br>' +
+      '<b>cedt-grader.nattee.net</b> คือระบบ auto-grader ตัวจริงที่ใช้สอน/สอบวิชานี้ (ต้อง login ด้วยเลขนิสิต 10 หลัก — เข้าได้ต่อเมื่อลงทะเบียนเรียนแล้วเท่านั้น) ส่วนโฟลเดอร์ "Grader" ใน Starter Kit มีแค่โจทย์ PDF ล้วน ๆ ไม่มีระบบตรวจให้ ต้องรันเช็คคำตอบเอง<br><br>' +
+      'ในโฟลเดอร์เดียวกันยังมี <b>2023/2024 Course Syllabus</b> และข้อสอบ <b>Midterm</b> / <b>Final</b> เก่าให้ลองทำเพิ่มได้',
+    resources: [
+      { label: "🔐 cedt-grader.nattee.net (ตัวจริง)", href: "https://cedt-grader.nattee.net/" },
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1SLFtiMNXkiE1fb6b7Sh4ai7tmMTJb82x" },
+      { label: "🖥️ Slides", href: "https://drive.google.com/drive/folders/1lHq2BDzO_kK9CaqfG80uK9o25V0e0v4r" },
+      { label: "📝 Midterm เก่า", href: "https://drive.google.com/drive/folders/1zdWMpytf5CoSJaoieSzBiqo0-IfSTyhP" },
+      { label: "📝 Final เก่า", href: "https://drive.google.com/drive/folders/1L_ElMnCEGFmf2e_b0jsqp8CXwCmTtAaX" },
+      { label: "🧪 Grader folder (โจทย์ PDF)", href: "https://drive.google.com/drive/folders/1VCiYHI-WECqd6qg945ZdfRDbLRb4hxzZ" }
+    ],
+    advanced: true
+  },
+
+  dsa: {
+    code: "2110328",
+    title: "Data Structures and Algorithms",
+    lede: "วิชานี้แบ่งเป็น 2 ก้อนเนื้อหาในโฟลเดอร์เดียวกัน — Data Structures กับ Algorithms — ลำดับหัวข้อดึงจากชื่อไฟล์สไลด์จริง (เลขนำหน้าไฟล์ = ลำดับที่สอน)",
+    stats: [
+      { num: "S 50 / S* 80", label: "เกณฑ์เกรด" },
+      { num: "5+15+30+30+20", label: "เช็กชื่อ+Quiz+Midterm+Final+สอบทฤษฎี" },
+      { num: "2 โฟลเดอร์", label: "Data Structures แยกจาก Algorithms" }
+    ],
+    groups: [
+      { name: "Data Structures", topics: [
+        { title: "Pair / Vector / Set / Map", sub: "โครงสร้างข้อมูลพื้นฐานของ STL" },
+        { title: "Stack", sub: "โครงสร้างแบบ LIFO" },
+        { title: "Stack & Queue", sub: "เปรียบเทียบ LIFO กับ FIFO" },
+        { title: "Class", sub: "การสร้างชนิดข้อมูลของตัวเอง" },
+        { title: "Complexity", sub: "การวิเคราะห์ความซับซ้อนเวลา/พื้นที่" },
+        { title: "Priority Queue", sub: "คิวที่เรียงตามลำดับความสำคัญ" },
+        { title: "Linked List", sub: "โครงสร้างข้อมูลแบบโหนดเชื่อมโยง" },
+        { title: "Binary Tree", sub: "โครงสร้างต้นไม้แบบสองกิ่ง" },
+        { title: "AVL Tree", sub: "ต้นไม้ค้นหาแบบ self-balancing" },
+        { title: "Hash Table", sub: "โครงสร้างข้อมูลแบบแฮช" }
+      ] },
+      { name: "Algorithms", topics: [
+        { title: "Intro", sub: "ภาพรวมวิชา algorithms" },
+        { title: "Brute Force", sub: "การแก้ปัญหาแบบลองทุกทาง" },
+        { title: "Sorting", sub: "อัลกอริทึมการเรียงลำดับ (ตอน 1)" },
+        { title: "Sorting — Part 2", sub: "อัลกอริทึมการเรียงลำดับ (ตอน 2)" },
+        { title: "Recursive & Analysis", sub: "การเรียกซ้ำและการวิเคราะห์" },
+        { title: "Divide and Conquer", sub: "แบ่งปัญหาแล้วเอาผลมารวมกัน" },
+        { title: "Dynamic Programming", sub: "เก็บผลลัพธ์ย่อยมาใช้ซ้ำ" },
+        { title: "Graph", sub: "โครงสร้างและการท่องกราฟ" },
+        { title: "Greedy", sub: "เลือกทางเลือกที่ดีที่สุด ณ ขณะนั้น" },
+        { title: "Shortest Path", sub: "หาเส้นทางที่สั้นที่สุดในกราฟ" }
+      ] }
+    ],
+    note:
+      'ลำดับหัวข้อดึงจากชื่อไฟล์ในโฟลเดอร์ "Data Structures" และ "Algorithms" ของ CEDT Starter Kit (ปีก่อนหน้า) โดยตรง — สองก้อนนี้อาจสอนสลับ/คู่ขนานกันจริงในห้องเรียน ไม่จำเป็นต้องเรียงตามนี้เป๊ะ ๆ<br><br>' +
+      'วิชานี้มี <b>Grader แยก 2 ชุด</b> (Data Structures กับ Algorithms คนละโฟลเดอร์) และมี <b>Final Paper</b> เป็นงานอ่าน/สรุปเปเปอร์เพิ่มจากปกติ',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1RGdt5941JuAINFBhDs6mP_E45xRTMcbf" },
+      { label: "🖥️ Data Structures Slide", href: "https://drive.google.com/drive/folders/1-IFDcv8tbTjGBB5F2nb-v4WLle271sm-" },
+      { label: "🧪 Data Structures Grader", href: "https://drive.google.com/drive/folders/1Cf_bwkYlZ5I8bKMY2hBnTst6ii7krFdH" },
+      { label: "📝 Data Structures Midterm", href: "https://drive.google.com/drive/folders/1CgslCoHmqBpq7wfAWzMcTq1PrmEw8vTQ" },
+      { label: "🖥️ Algorithms Slide", href: "https://drive.google.com/drive/folders/1LW_mWr5c_-EOwDMWaYuRtZW-z4uaBfGI" },
+      { label: "🧪 Algorithms Grader", href: "https://drive.google.com/drive/folders/1C8KgGL7-6rQMbRNDrhqU0C-VI5zJbvmT" },
+      { label: "📝 Algorithms Final", href: "https://drive.google.com/drive/folders/1FphzhcKHkvR8sL9xSEHNfVJtvCJhrkVM" },
+      { label: "📚 Final Paper", href: "https://drive.google.com/drive/folders/1T76N67bsCSNMA1HLZpsOPwqBEI3_0tmx" }
+    ]
+  },
+
+  dcl: {
+    code: "2110252",
+    title: "Digital Computer Logic",
+    lede: "3 หัวข้อใหญ่จากโฟลเดอร์ Slide จริง — แต่ละหัวข้อมีสไลด์ย่อยหลายไฟล์ (Computer Architecture มีมากสุดถึง 9 ตอน)",
+    stats: [
+      { num: "S 65 / S*", label: "S* ต้องติด Top 5 กลุ่มโปรเจกต์ + สอบ Top 10" },
+      { num: "30+35+35", label: "LAB + สอบ + Project" },
+      { num: "16 สไลด์ย่อย", label: "รวมทุกหัวข้อในโฟลเดอร์ Slide" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Combinational Logic", sub: "วงจรตรรกะแบบไม่มีหน่วยความจำ (4 ตอน)" },
+      { title: "Sequential Logic", sub: "วงจรตรรกะแบบมีหน่วยความจำ (3 ตอน)" },
+      { title: "Computer Architecture", sub: "สถาปัตยกรรมคอมพิวเตอร์ (9 ตอน — เนื้อหาเยอะสุดของวิชา)" }
+    ] } ],
+    note:
+      'จัดกลุ่มจากชื่อไฟล์สไลด์จริงในโฟลเดอร์ Digital Computer Logic (01_xx_Combinational_Logic, 02_xx_Sequential_Logic, 03_xx_Computer_Architecture) — แต่ละหัวข้อใหญ่แตกเป็นสไลด์ย่อยหลายไฟล์ ให้เข้าไปดูในลิงก์ Slide ด้านล่างเพื่อไล่ทีละไฟล์<br><br>' +
+      'มีโฟลเดอร์ <b>Exam Preparation</b> และ <b>Summary</b> จากรุ่นพี่แยกไว้ให้ต่างหาก เหมาะเอาไว้ทบทวนก่อนสอบ',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1a1VQ2ogc2sUWEwWtlF7zUpum2FjV3YeF" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1NYdKqe0u2u4eWfZ8FZ4tcQQR2IHgYsK1" },
+      { label: "🧪 Lab", href: "https://drive.google.com/drive/folders/18eVOyqzkeLI-D43Aq4AeeZjMXrzeeiO2" },
+      { label: "📝 Exam", href: "https://drive.google.com/drive/folders/1r3G_UOneyAoYQXV214NMe56D38QjLuZ2" },
+      { label: "📚 Exam Preparation", href: "https://drive.google.com/drive/folders/1WMJMHwZqlP_HOtuG1R4jkuZKNy302EqF" },
+      { label: "📋 Summary (รุ่นพี่)", href: "https://drive.google.com/drive/folders/1kLWhOAimTkSxbRxhbCWZVaObfqJq85DY" },
+      { label: "📖 Textbook", href: "https://drive.google.com/drive/folders/16FipfBMNio2uTgxzJdscjxUxW6LM4qaj" }
+    ]
+  },
+
+  ds: {
+    code: "2110204",
+    title: "Discrete Structures",
+    lede: "11 หัวข้อจากโฟลเดอร์ Slide จริง เรียงตามเลขไฟล์ (01 ถึง 12 — เลข 10-12 รวมเป็นหัวข้อ Number Theory หัวข้อเดียว)",
+    stats: [
+      { num: "S 70 / S* 90", label: "เกณฑ์เกรด" },
+      { num: "40 / 60", label: "Exercise / สอบ" },
+      { num: "11 หัวข้อ", label: "ตามลำดับสไลด์จริง" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Logic", sub: "ตรรกศาสตร์เบื้องต้น" },
+      { title: "Sets, Functions & Relations", sub: "เซต ฟังก์ชัน และความสัมพันธ์" },
+      { title: "Methods of Proof", sub: "วิธีการพิสูจน์ทางคณิตศาสตร์" },
+      { title: "Mathematical Induction", sub: "การพิสูจน์แบบอุปนัยเชิงคณิตศาสตร์" },
+      { title: "Graphs & Trees I", sub: "กราฟและต้นไม้ ตอนที่ 1" },
+      { title: "Graphs & Trees II", sub: "กราฟและต้นไม้ ตอนที่ 2" },
+      { title: "Graphs & Trees III", sub: "กราฟและต้นไม้ ตอนที่ 3" },
+      { title: "Counting Techniques I", sub: "เทคนิคการนับ ตอนที่ 1" },
+      { title: "Counting Techniques II", sub: "เทคนิคการนับ ตอนที่ 2" },
+      { title: "Recurrence Relations", sub: "ความสัมพันธ์เวียนบังเกิด" },
+      { title: "Number Theory", sub: "ทฤษฎีจำนวน (มีทั้งไฟล์ book และ slide)" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อตรงจากชื่อไฟล์ในโฟลเดอร์ Slide ของ Discrete Structures — วิชานี้มี Quiz และ Quiz Solution แยกโฟลเดอร์ต่างหากให้ฝึกทำ พร้อมโฟลเดอร์ Book (ตำราอ้างอิง) และ Exercise (แบบฝึกหัด)',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1yLISbvx4LABf806wOu6H65rBaQfG6QVW" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1w4h_AJ4mReDQ9aCaSMQp6sQv1giBgx9M" },
+      { label: "📖 Book", href: "https://drive.google.com/drive/folders/1W8hXJR0Qn7rmzG5RicBHSLtygiMPaI-M" },
+      { label: "🧪 Exercise", href: "https://drive.google.com/drive/folders/1h06oZCe1j5MhUfVDgp4jAW5h9HAcAU4B" },
+      { label: "📝 Quiz", href: "https://drive.google.com/drive/folders/1-liOWDWQ_WZ0rv5rXVraWCJx_KFPWbbb" },
+      { label: "✅ Quiz Solution", href: "https://drive.google.com/drive/folders/1uMZVaQcuxM0aOF4eHTCToMlfX1gK6BQh" }
+    ]
+  },
+
+  intro: {
+    code: "2110222",
+    title: "Introduction to CEDT",
+    lede: "โฟลเดอร์ Slide ของวิชานี้มีแค่ 3 ไฟล์ — เป็นวิชาแนวปูพื้นภาพรวม ไม่ใช่วิชาเนื้อหาหนักเหมือนวิชาอื่นในเทอม",
+    stats: [
+      { num: "S 65 / S* 90", label: "เกณฑ์เกรด (รุ่นก่อนหน้าเข้มขึ้นเรื่อย ๆ)" },
+      { num: "10+50+40", label: "Pretest + Assignment + Final" },
+      { num: "3 หัวข้อ", label: "เท่าที่มีเอกสารในโฟลเดอร์ Slide" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Backend", sub: "ภาพรวมระบบฝั่งเซิร์ฟเวอร์" },
+      { title: "Central Processing Unit", sub: "ภาพรวมการทำงานของ CPU" },
+      { title: "Database", sub: "ภาพรวมระบบฐานข้อมูล" }
+    ] } ],
+    note:
+      '⚠️ โฟลเดอร์ Slide ของวิชานี้ใน Starter Kit มีแค่ 3 ไฟล์ (Backend, CPU, Database) ซึ่งน้อยกว่าที่ควรจะเป็นสำหรับวิชาเต็มเทอม — น่าจะเป็นเพราะเอกสารอัปโหลดไม่ครบ ไม่ใช่ว่าวิชานี้มีแค่ 3 หัวข้อจริง ๆ ควรเช็คกับ Course Syllabus/Summary เพิ่มเติมหรือถามรุ่นพี่ตรง ๆ<br><br>' +
+      'เกณฑ์ S* ของวิชานี้เข้มขึ้นทุกรุ่น: CEDT02 อยู่ที่ 80 คะแนน, CEDT03 ขยับเป็น 90 คะแนน',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1gJ8ElJUN5RO3we5OyUw-aG7Hzkg-i2lN" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1MdoCyAGGczj9tkqhso7Tm-XMMPzrHi-h" },
+      { label: "📋 Summary (รุ่นพี่)", href: "https://drive.google.com/drive/folders/1-ePIxNSFZTXQRhHz6GwEXD4ojcYJuaRg" }
+    ]
+  }
+
+};
+
+var currentCourse = null;
+
+function loadDone(courseKey){
+  try { return JSON.parse(localStorage.getItem("cedt-progress-" + courseKey)) || {}; } catch(e){ return {}; }
+}
+function saveDone(courseKey, done){
+  try { localStorage.setItem("cedt-progress-" + courseKey, JSON.stringify(done)); } catch(e){}
+}
+
+function showCourse(key){
+  currentCourse = key;
+  var c = COURSES[key];
+
+  document.getElementById("course-eyebrow").textContent = c.code + " · ปี 1 เทอม 1";
+  document.getElementById("course-title").textContent = c.title;
+  document.getElementById("course-lede").textContent = c.lede;
+
+  var statsEl = document.getElementById("course-stats");
+  statsEl.innerHTML = c.stats.map(function(s){
+    return '<div class="stat-card"><div class="stat-num">' + s.num + '</div><div class="stat-label">' + s.label + '</div></div>';
+  }).join("");
+
+  var noteEl = document.getElementById("course-note");
+  noteEl.innerHTML = '<b>แหล่งข้อมูล:</b> ' + c.note +
+    '<div class="resources">' + c.resources.map(function(r){
+      return '<a href="' + r.href + '" target="_blank">' + r.label + '</a>';
+    }).join("") + '</div>';
+
+  document.getElementById("course-advanced").style.display = c.advanced ? "block" : "none";
+
+  renderSteps();
+  showView("course");
+}
+
+function renderSteps(){
+  var c = COURSES[currentCourse];
+  var container = document.getElementById("steps-container");
+  var done = loadDone(currentCourse);
+  container.innerHTML = "";
+
+  var globalIndex = 0;
+  var total = 0;
+  c.groups.forEach(function(g){ total += g.topics.length; });
+
+  c.groups.forEach(function(g){
+    if (g.name){
+      var h = document.createElement("div");
+      h.className = "group-header";
+      h.textContent = g.name;
+      container.appendChild(h);
+    }
+    var list = document.createElement("div");
+    list.className = "steps";
+    g.topics.forEach(function(t){
+      var i = globalIndex;
+      var isDone = !!done[i];
+      var step = document.createElement("div");
+      step.className = "step" + (isDone ? " done" : "");
+      step.innerHTML =
+        '<div class="step-num">' + (i+1 < 10 ? "0"+(i+1) : (i+1)) + '</div>' +
+        '<button class="step-btn" type="button">' +
+          '<span class="check">' + (isDone ? "✓" : "") + '</span>' +
+          '<span class="step-body"><span class="step-title">' + t.title + '</span>' +
+          '<div class="step-sub">' + t.sub + '</div></span>' +
+        '</button>';
+      step.querySelector(".step-btn").addEventListener("click", function(){
+        var d = loadDone(currentCourse);
+        d[i] = !d[i];
+        saveDone(currentCourse, d);
+        renderSteps();
+      });
+      list.appendChild(step);
+      globalIndex++;
+    });
+    container.appendChild(list);
+  });
+
+  updateProgress(done, total);
+}
+
+function updateProgress(done, total){
+  var count = 0;
+  for (var i = 0; i < total; i++){ if (done[i]) count++; }
+  document.getElementById("progress-label").textContent = count + " / " + total;
+  document.getElementById("progress-fill").style.width = (total ? (count / total * 100) : 0) + "%";
+}
+
+function showView(name){
+  document.getElementById("view-home").style.display = name === "home" ? "block" : "none";
+  document.getElementById("view-y11").style.display = name === "y11" ? "block" : "none";
+  document.getElementById("view-course").style.display = name === "course" ? "block" : "none";
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
