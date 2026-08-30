@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "intro_library",
+      "label": "library.js",
+      "file_type": "code",
+      "source_file": "intro/library.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "intro_library_getrandomcolor",
+      "label": "getRandomColor()",
+      "file_type": "code",
+      "source_file": "intro/library.js",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "intro_scripts",
+      "label": "scripts.js",
+      "file_type": "code",
+      "source_file": "intro/scripts.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "intro_scripts_changecolorbutton",
+      "label": "changeColorButton",
+      "file_type": "code",
+      "source_file": "intro/scripts.js",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "intro_scripts_colortext",
+      "label": "colorText",
+      "file_type": "code",
+      "source_file": "intro/scripts.js",
+      "source_location": "L4",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "intro_library",
+      "target": "intro_library_getrandomcolor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "intro/library.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "intro_scripts",
+      "target": "intro_scripts_changecolorbutton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "intro/scripts.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "intro_scripts",
+      "target": "intro_scripts_colortext",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "intro/scripts.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

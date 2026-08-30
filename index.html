@@ -79,6 +79,8 @@ button.node-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
 .node-main{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
 .node-title{ font-weight:600; font-size:0.98rem; }
 .node-code{ font-family:var(--font-mono); font-size:0.7rem; color:var(--sub); }
+.node-progress{ font-family:var(--font-mono); font-size:0.7rem; color:var(--sub); padding:2px 7px; border-radius:999px; background:rgba(120,120,120,0.12); flex:0 0 auto; }
+.node-progress.complete{ color:var(--done); background:var(--accent-soft); }
 .tag{
   font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; text-transform:uppercase;
   padding:3px 8px; border-radius:5px; flex:0 0 auto;
@@ -178,7 +180,7 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
 .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; }
 @media (max-width:560px){ .two-col{ grid-template-columns:1fr; } }
 
-#view-y11, #view-course{ display:none; }
+#view-term, #view-course{ display:none; }
 
 .node-icon{ flex:0 0 auto; width:22px; height:22px; color:var(--accent); display:flex; align-items:center; justify-content:center; }
 .node-icon svg{ width:100%; height:100%; }
@@ -196,13 +198,13 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
       CEDT Roadmap
     </h1>
     <p class="lede">
-      หลักสูตร 3.5 ปี 124 หน่วยกิต — กดที่เทอมเพื่อดู roadmap ละเอียด ตอนนี้เปิดใช้งานแล้วแค่
-      <b>ปี 1 เทอม 1</b> ส่วนเทอมอื่นกำลังทยอยเติมเนื้อหา
+      หลักสูตร 3.5 ปี 124 หน่วยกิต — กดที่เทอมเพื่อดู roadmap ละเอียด ตอนนี้เปิดใช้งานแล้ว 5 เทอม
+      (<b>ปี 1</b> ทั้งปี, <b>ปี 2</b> ทั้งปี, <b>ปี 3 เทอม 1</b>) ส่วนเทอมที่เหลือยังไม่มีเอกสารใน Starter Kit
     </p>
 
     <div class="trunk">
       <div class="node active">
-        <button class="term-card" onclick="showView('y11')">
+        <button class="term-card" onclick="showTerm('y11')">
           <div class="term-card-head">
             <span class="term-card-title">ปี 1 เทอม 1</span>
             <span class="tag start">เริ่มที่นี่</span>
@@ -218,8 +220,8 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
       </div>
 
       <div class="node">
-        <div class="term-card locked">
-          <div class="term-card-head"><span class="term-card-title">ปี 1 เทอม 2</span><span class="tag locked">ยังไม่เปิด</span></div>
+        <button class="term-card" onclick="showTerm('y12')">
+          <div class="term-card-head"><span class="term-card-title">ปี 1 เทอม 2</span><span class="chev">›</span></div>
           <div class="pill-list">
             <span class="pill">Programming Methodology</span>
             <span class="pill">Database Systems</span>
@@ -227,12 +229,12 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
             <span class="pill">SW Dev Practice II (Frontend)</span>
             <span class="pill">Software Engineer + Lab</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <div class="node">
-        <div class="term-card locked">
-          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 1</span><span class="tag locked">ยังไม่เปิด</span></div>
+        <button class="term-card" onclick="showTerm('y21')">
+          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 1</span><span class="chev">›</span></div>
           <div class="pill-list">
             <span class="pill">CE Mathematics I &amp; II</span>
             <span class="pill">Embedded System</span>
@@ -240,29 +242,29 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
             <span class="pill">Data Science &amp; Data Eng</span>
             <span class="pill">Statistics for CE</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <div class="node">
-        <div class="term-card locked">
-          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 2</span><span class="tag locked">ยังไม่เปิด</span></div>
+        <button class="term-card" onclick="showTerm('y22')">
+          <div class="term-card-head"><span class="term-card-title">ปี 2 เทอม 2</span><span class="chev">›</span></div>
           <div class="pill-list">
             <span class="pill">AI &amp; Machine Learning</span>
             <span class="pill">Communication &amp; Presentation</span>
             <span class="pill">Computer Network</span>
             <span class="pill">Operating System</span>
           </div>
-        </div>
+        </button>
       </div>
 
       <div class="node">
-        <div class="term-card locked">
-          <div class="term-card-head"><span class="term-card-title">ปี 3 เทอม 1</span><span class="tag locked">ยังไม่เปิด</span></div>
+        <button class="term-card" onclick="showTerm('y31')">
+          <div class="term-card-head"><span class="term-card-title">ปี 3 เทอม 1</span><span class="chev">›</span></div>
           <div class="pill-list">
             <span class="pill">Technical Writing</span>
             <span class="pill">(วิชาอื่นยังไม่มีเอกสาร)</span>
           </div>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -288,67 +290,24 @@ button.term-card:focus-visible{ outline:2px solid var(--accent); outline-offset:
     </div>
   </div>
 
-  <!-- ===================== Y1/1 VIEW ===================== -->
-  <div id="view-y11">
+  <!-- ===================== GENERIC TERM VIEW ===================== -->
+  <div id="view-term">
     <button class="back-btn" onclick="showView('home')">← กลับหน้าแรก</button>
-    <div class="eyebrow">CEDT · ปี 1 เทอม 1</div>
-    <h1>Y1/1 Roadmap</h1>
-    <p class="lede">
-      5 วิชาของเทอมแรก เรียงตามลำดับที่ควรโฟกัส — กดที่วิชาเพื่อดู checklist หัวข้อย่อยด้านใน
-      <br><b>Computer Programming</b> ควรเริ่มก่อน เพราะวิชาอื่นในสายเดียวกันต่อยอดจากตรงนี้
-    </p>
+    <div class="eyebrow" id="term-eyebrow"></div>
+    <h1 id="term-title"></h1>
+    <p class="lede" id="term-lede"></p>
 
-    <div class="trunk">
-      <div class="node active">
-        <button class="node-card" onclick="showCourse('cp')">
-          <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <div class="node-main">
-            <span class="node-title">Computer Programming</span>
-            <span class="node-code">2110104</span>
-          </div>
-          <span class="tag start">เริ่มที่นี่</span>
-        </button>
-      </div>
+    <div class="trunk" id="term-trunk"></div>
 
-      <div class="node">
-        <button class="node-card" onclick="showCourse('dsa')">
-          <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-          <div class="node-main">
-            <span class="node-title">Data Structures and Algorithms</span>
-            <span class="node-code">2110328</span>
-          </div>
-          <span class="chev">›</span>
-        </button>
-      </div>
-    </div>
+    <div class="branch-label" id="term-branch-label" style="display:none;"></div>
+    <div class="branch-row" id="term-branch-row"></div>
 
-    <div class="branch-label">เรียนคู่ขนานได้ทุกเมื่อ — ไม่ผูกกับวิชาข้างบน</div>
-    <div class="branch-row">
-      <button class="node-card" onclick="showCourse('ds')">
-        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><circle cx="15" cy="9" r="7" opacity="0.5"/></svg></span>
-        <div class="node-main"><span class="node-title">Discrete Structures</span><span class="node-code">2110204</span></div>
-        <span class="chev">›</span>
-      </button>
-      <button class="node-card" onclick="showCourse('dcl')">
-        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
-        <div class="node-main"><span class="node-title">Digital Computer Logic</span><span class="node-code">2110252</span></div>
-        <span class="chev">›</span>
-      </button>
-      <button class="node-card" onclick="showCourse('intro')">
-        <span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-        <div class="node-main"><span class="node-title">Introduction to CEDT</span><span class="node-code">2110222</span></div>
-        <span class="chev">›</span>
-      </button>
-    </div>
-
-    <div class="detail-note">
-      <b>หมายเหตุ:</b> ตามหลักสูตรทางการไม่มีข้อบังคับเรื่องลำดับก่อนหลัง แต่ลำดับนี้อิงจากเนื้อหาจริง
-    </div>
+    <div class="detail-note" id="term-note"></div>
   </div>
 
   <!-- ===================== GENERIC COURSE DETAIL VIEW ===================== -->
   <div id="view-course">
-    <button class="back-btn" onclick="showView('y11')">← กลับไป Y1/1</button>
+    <button class="back-btn" id="course-back-btn" onclick="showView('term')">← กลับไปหน้าเทอม</button>
     <div class="eyebrow" id="course-eyebrow"></div>
     <h1 id="course-title"></h1>
     <p class="lede" id="course-lede"></p>
@@ -406,6 +365,7 @@ var COURSES = {
       { title: "Map", sub: "โครงสร้างข้อมูลแบบ key-value" },
       { title: "Recursive", sub: "การเรียกฟังก์ชันซ้ำตัวเอง" }
     ] } ],
+    defaultDoneCount: 12,
     note:
       'ลำดับไฟล์สไลด์และ Course Syllabus จากโฟลเดอร์ Computer Programming ใน CEDT Starter Kit ปีก่อนหน้า เนื้อหาจริงของรุ่น 04 อาจสลับลำดับหรือเพิ่ม/ตัดหัวข้อเล็กน้อย — ใช้เป็นแนวทางเตรียมตัวคร่าว ๆ<br><br>' +
       '<b>cedt-grader.nattee.net</b> คือระบบ auto-grader ตัวจริงที่ใช้สอน/สอบวิชานี้ (ต้อง login ด้วยเลขนิสิต 10 หลัก — เข้าได้ต่อเมื่อลงทะเบียนเรียนแล้วเท่านั้น) ส่วนโฟลเดอร์ "Grader" ใน Starter Kit มีแค่โจทย์ PDF ล้วน ๆ ไม่มีระบบตรวจให้ ต้องรันเช็คคำตอบเอง<br><br>' +
@@ -502,6 +462,7 @@ var COURSES = {
   ds: {
     code: "2110204",
     title: "Discrete Structures",
+    defaultDoneCount: 11,
     lede: "11 หัวข้อจากโฟลเดอร์ Slide จริง เรียงตามเลขไฟล์ (01 ถึง 12 — เลข 10-12 รวมเป็นหัวข้อ Number Theory หัวข้อเดียว)",
     stats: [
       { num: "S 70 / S* 90", label: "เกณฑ์เกรด" },
@@ -536,43 +497,721 @@ var COURSES = {
   intro: {
     code: "2110222",
     title: "Introduction to CEDT",
-    lede: "โฟลเดอร์ Slide ของวิชานี้มีแค่ 3 ไฟล์ — เป็นวิชาแนวปูพื้นภาพรวม ไม่ใช่วิชาเนื้อหาหนักเหมือนวิชาอื่นในเทอม",
+    defaultDoneCount: 7,
+    lede: "โฟลเดอร์ Slide ของวิชานี้ใน Starter Kit มีแค่ 3 ไฟล์ แต่เนื้อหาจริงกว้างกว่านั้นมาก — อ่าน Summary_I2CEDT_Gift.pdf (สรุปรุ่นพี่ 15 หน้า) เต็มแล้ว ครอบคลุม 9 หัวข้อจริง",
     stats: [
       { num: "S 65 / S* 90", label: "เกณฑ์เกรด (รุ่นก่อนหน้าเข้มขึ้นเรื่อย ๆ)" },
       { num: "10+50+40", label: "Pretest + Assignment + Final" },
-      { num: "3 หัวข้อ", label: "เท่าที่มีเอกสารในโฟลเดอร์ Slide" }
+      { num: "9 หัวข้อ", label: "3 มีสไลด์จริง + 6 ยืนยันจาก Summary_I2CEDT_Gift.pdf" }
     ],
     groups: [ { name: null, topics: [
-      { title: "Backend", sub: "ภาพรวมระบบฝั่งเซิร์ฟเวอร์" },
-      { title: "Central Processing Unit", sub: "ภาพรวมการทำงานของ CPU" },
-      { title: "Database", sub: "ภาพรวมระบบฐานข้อมูล" }
+      { title: "Binary Representation of Data", sub: "N-bit encoding, Hex digit, ASCII/UTF-8 (1-4 bytes/char), Two's Complement (toggle+1), Excess-K, IEEE 754 single/double precision — ยืนยันจากสรุปรุ่นพี่หน้า 1 ไม่มีสไลด์ต้นฉบับ" },
+      { title: "Central Processing Unit", sub: "Hardware (die/pins/transistors/clock cycle, GPU/RAM/Hard disk/Power supply, รุ่น CPU ตามปี) + สถาปัตยกรรม (Von Neumann, high vs low-level language, Brookshere's Simple Machine: 16 register 1-byte, PC, IR, Machine Cycle Fetch-Decode-Execute, ตาราง Op-code/Operand เต็ม) — ลึกกว่าสไลด์ Starter Kit มาก" },
+      { title: "Operating System", sub: "จัดการ process/hardware/filesystem/GUI, system call, device driver, pre-emptive multitasking scheduler, process life cycle (created→waiting→running→blocked→terminated), memory sharing (text/stack/heap segment, stack overflow, heap alloc/dealloc, memory leak, page table, swap), File system (partition, directory hierarchy, mount point, path ต่างกัน Windows/Unix), IPC (files/pipes/sockets/signals/shared memory) — หัวข้อใหม่ทั้งหมด ไม่มีในสไลด์ Starter Kit เลย" },
+      { title: "Linux", sub: "ประวัติ (Linus Torvalds 1991, GPL license, distro ใหม่ทุก 3 เดือน), จุดเด่น (free/open-source, ปลอดภัย, เบา แต่ setup ยากกว่า), สถิติการใช้งานจริง (75% เทรดหุ้นโลก, 95% supercomputer), คำสั่งพื้นฐาน (cd, clear, man, echo, cp, mv, rm, ls, pwd + flags), SSH/PuTTY/AWS EC2 — หัวข้อใหม่ทั้งหมด ไม่มีในสไลด์ Starter Kit เลย" },
+      { title: "Embedded System (Arduino)", sub: "Microcontroller ควบคุม hardware/software, IoT, ประวัติ Arduino (2005 อิตาลี), รุ่น (Uno/Mega/Nano/Lilypad/Yun), digital/analog I/O, PWM (Duty Cycle = High-time/(High+Low)×100), ขั้นตอนเขียนโปรแกรม (setup()/loop(), pinMode/delay/digitalWrite/analogWrite), oscilloscope/breadboard — หัวข้อใหม่ทั้งหมด ไม่มีในสไลด์ Starter Kit เลย" },
+      { title: "Frontend", sub: "Internet fundamentals (server, DNS, IP address, web browser, URL 5 ส่วน: protocol/domain/path/query parameter/fragment identifier), HTTP/HTTPS protocol, HTML (semantic tags, DOM tree เป็น hierarchy จาก root node=document), CSS (selector #id/.class/tag, property), JS (getElementById/getElementByClassName, addEventListener, DOM manipulation แบบ real-time) — เนื้อหาลึกกว่าที่สไลด์ Starter Kit มีมาก" },
+      { title: "Backend", sub: "JSON (data types: string/number/boolean/null/array/object), HTTP Request (Request-line: method GET/POST/PUT/DELETE=CRUD, Header, CRLF, Body), REST API (URI, Express.js: npm init+install express, app.get/post กับ endpoint, middleware แปลง body, Postman/curl debug), NPM package management (local vs global install, package.json/package-lock.json, semantic versioning major.minor.patch, npm update), Cloud Computing (deploy model: public/private/hybrid, service model: IaaS/PaaS/SaaS พร้อมตัวอย่าง AWS/Vercel/Gmail), Web Application Architecture (frontend↔backend↔file system/database ผ่าน host:port, curl -v ดู request/response) — ลึกกว่า \"ภาพรวม\" เดิมมาก" },
+      { title: "Database", sub: "MongoDB (NoSQL แบบ document-oriented ต่างจาก SQL relational, เก็บเป็น BSON คล้าย JSON, ไม่มี schema ตายตัว, unique id อัตโนมัติ, โครงสร้าง Database > Collections > Documents), Query API (filter/sort/limit, numerical query $gt/$lt, AND/OR query $or), MongoDB Atlas (cloud/serverless, scale อัตโนมัติ, pay-as-you-go), ขั้นตอนใช้งานจริง (เชื่อมต่อ→สร้าง DB/collection→import data→query) — ลึกกว่า \"ภาพรวม\" เดิมมาก" },
+      { title: "Google AI Essentials", sub: "หัวข้อ AI as a Service — ยืนยันมีอยู่จริงใน Course Syllabus หน้า 8 แต่ไม่มีสไลด์แยกใน Starter Kit และไม่อยู่ในสรุปรุ่นพี่ (อาจเป็นหัวข้อใหม่ของรุ่นหลังสุด)" }
     ] } ],
     note:
-      '⚠️ โฟลเดอร์ Slide ของวิชานี้ใน Starter Kit มีแค่ 3 ไฟล์ (Backend, CPU, Database) ซึ่งน้อยกว่าที่ควรจะเป็นสำหรับวิชาเต็มเทอม — น่าจะเป็นเพราะเอกสารอัปโหลดไม่ครบ ไม่ใช่ว่าวิชานี้มีแค่ 3 หัวข้อจริง ๆ ควรเช็คกับ Course Syllabus/Summary เพิ่มเติมหรือถามรุ่นพี่ตรง ๆ<br><br>' +
+      '⚠️ โฟลเดอร์ Slide ของวิชานี้ใน Starter Kit มีแค่ 3 ไฟล์ (Backend, CPU, Database) — ยืนยันแล้วว่า<b>น้อยกว่าเนื้อหาจริงมาก</b> อ่าน 3 แหล่งเพิ่มแล้ว:<br><br>' +
+      '<b>Course Syllabus 2025</b> (หน้า 9 "The whole picture"): Program → OS (Memory/Processor/File system) ↔ Database เชื่อมผ่าน Internet/HTTP ไปยัง Web Application + หัวข้อ Google AI Essentials แยกต่างหาก (หน้า 8)<br><br>' +
+      '<b>Summary_I2CEDT_Gift.pdf</b> (สรุปรุ่นพี่ 15 หน้า, อ่านครบทุกหน้าแล้ว 2026-07-30) — แหล่งข้อมูลที่มีรายละเอียดมากที่สุด ยืนยัน 6 หัวข้อเพิ่ม (ดูรายละเอียดในแต่ละหัวข้อด้านบน): Binary Representation of Data, CPU เชิงลึก (Von Neumann/Brookshere\'s Simple Machine/Machine Cycle/Instruction Set), Operating System เต็มรูปแบบ, Linux (ประวัติ+คำสั่ง+workflow SSH บน AWS), Embedded System/Arduino, Frontend (Internet fundamentals + HTML/CSS/JS)<br><br>' +
+      '<b>FinalSheet-by-Pingping.pdf</b> — เป็นโน้ตเตรียมสอบส่วนตัว (เก็งข้อสอบ) ครอบคลุมหลายวิชาพร้อมกัน ไม่ใช่สรุปเฉพาะ Intro2CEDT ใช้เป็นข้อมูลเสริมได้แต่ font encoding พังอ่าน text extraction ไม่ได้ ต้องอ่านผ่าน screenshot เท่านั้น<br><br>' +
+      'สรุป: ถ้าเตรียมสอบ Final (40% ของเกรด) ให้ยึด Summary_I2CEDT_Gift.pdf เป็นหลัก เพราะละเอียดและครบกว่าสไลด์ Starter Kit มาก<br><br>' +
       'เกณฑ์ S* ของวิชานี้เข้มขึ้นทุกรุ่น: CEDT02 อยู่ที่ 80 คะแนน, CEDT03 ขยับเป็น 90 คะแนน',
     resources: [
       { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1gJ8ElJUN5RO3we5OyUw-aG7Hzkg-i2lN" },
       { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1MdoCyAGGczj9tkqhso7Tm-XMMPzrHi-h" },
       { label: "📋 Summary (รุ่นพี่)", href: "https://drive.google.com/drive/folders/1-ePIxNSFZTXQRhHz6GwEXD4ojcYJuaRg" }
     ]
+  },
+
+  techwriting: {
+    code: "5500305",
+    title: "Technical Writing",
+    lede: "โฟลเดอร์วิชานี้ใน Starter Kit มีแค่ไฟล์ Course Syllabus ไฟล์เดียว ไม่มีสไลด์ให้ไล่ต่อ — ลำดับหัวข้อดึงตรงจากหัวข้อ Course contents ในซิลลาบัส",
+    stats: [
+      { num: "35+35+10+10+10", label: "Midterm+Final+Report+Quiz+Attendance" },
+      { num: "6 unit", label: "หัวข้อทั้งหมดตาม Course Syllabus" },
+      { num: "ห้าม Gen AI", label: "ในงานที่มีคะแนนทุกชนิด" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Paraphrasing and Summarizing", sub: "ถอดความและสรุปใจความ" },
+      { title: "Definitions", sub: "การเขียนคำนิยามเชิงวิศวกรรม" },
+      { title: "Processes", sub: "การเขียนอธิบายขั้นตอน/กระบวนการ" },
+      { title: "Abstracts and Introductions", sub: "บทคัดย่อและบทนำ" },
+      { title: "Methods and Results", sub: "วิธีการทดลองและผลลัพธ์" },
+      { title: "Discussions and Conclusions", sub: "การอภิปรายและบทสรุป" }
+    ] } ],
+    note:
+      'โฟลเดอร์วิชานี้ใน Starter Kit มีแค่ไฟล์ <b>Course Syllabus</b> ไฟล์เดียว ไม่มีสไลด์หรือเอกสารอื่นให้ไล่ต่อเลย — ลำดับหัวข้อทั้ง 6 unit ดึงตรงจากหัวข้อ "Course contents" ในซิลลาบัส<br><br>' +
+      'วิชานี้สอนโดย <b>สถาบันภาษา จุฬาฯ (CULI)</b> ไม่ใช่ภาค CEDT โดยตรง มีทั้งหมด 10 กลุ่มเรียน (Section 51-60) คนละอาจารย์ — ลำดับ/จังหวะการสอนจริงในห้องอาจต่างจากซิลลาบัสได้บ้าง<br><br>' +
+      '⚠️ ห้ามใช้ Generative AI ในงานที่มีคะแนนทุกชนิด (คุยแลกเปลี่ยนความเห็นแบบไม่มีคะแนนได้)',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/file/d/177TKwMMHb4YEpGsqAheOyf64k7H7q4D-/view" }
+    ]
+  },
+
+  aiml: {
+    code: "2110405",
+    title: "Artificial Intelligence and Machine Learning",
+    lede: "ลำดับหัวข้อจาก weekly schedule ใน Course Syllabus เทียบกับชื่อไฟล์สไลด์ที่มีเลขนำหน้า — สไลด์บางหมายเลขหายไปจากโฟลเดอร์",
+    stats: [
+      { num: "10+30+30+30", label: "Attendance+Homework+Midterm+Final" },
+      { num: "9 หัวข้อ", label: "ไม่รวม Midterm/Final ในตาราง 12 สัปดาห์" },
+      { num: "ขาด 3 หมายเลข", label: "สไลด์ 02, 05, 06/07 ไม่มีไฟล์ในโฟลเดอร์" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Introduction to AI and Machine Learning", sub: "ภาพรวมวิชา" },
+      { title: "AI Optimization Techniques", sub: "เทคนิคการหาค่าเหมาะสม (ไม่มีไฟล์สไลด์)" },
+      { title: "Logic and Prolog", sub: "ตรรกศาสตร์เชิงภาคแสดงและภาษา Prolog" },
+      { title: "Naive Bayes Classifier & Bayesian Belief Networks", sub: "ตัวจำแนกแบบเบย์ (ไม่มีไฟล์สไลด์)" },
+      { title: "Unsupervised Learning and Clustering", sub: "การเรียนรู้แบบไม่มีผู้สอน + Clustering (ไม่มีไฟล์สไลด์)" },
+      { title: "Neural Networks & Deep Learning", sub: "โครงข่ายประสาทเทียมและการเรียนรู้เชิงลึก" },
+      { title: "Recommender Systems", sub: "ระบบแนะนำ" },
+      { title: "Sequence Modeling", sub: "การสร้างแบบจำลองข้อมูลลำดับ" },
+      { title: "Generative AI / LLM", sub: "โมเดลภาษาขนาดใหญ่และ generative AI" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อดึงจาก weekly schedule ใน Course Syllabus เทียบกับชื่อไฟล์สไลด์ที่มีเลขนำหน้า — โฟลเดอร์ Slide ขาดไฟล์หมายเลข 02, 05, 06/07 ไป (อาจไม่ได้อัปโหลด หรือสอนผ่านเอกสารอื่น) เนื้อหาช่วงนั้นอาจต้องหาจากที่อื่นเพิ่ม<br><br>' +
+      'มีลิงก์ <b>เอกสารประกอบจาก อ.สุกรี</b> แยกไว้ต่างหาก (Google Doc ภายนอก) อาจมีเนื้อหาช่วงที่สไลด์ขาดอยู่ในนั้น',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1CqySlccQJe5fTRJnVYypDADuVc_Gl_9_" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1OWSoe-14FyRtmZxWPP9uKqL0PkYdD7nn" },
+      { label: "📄 เอกสาร อ.สุกรี (ภายนอก)", href: "https://docs.google.com/document/d/1wNMa_jGirV6BJWqXzc8XeQn5EW9ASQJGRp2JFMSN3Jk/edit" }
+    ]
+  },
+
+  commskills: {
+    code: "5500205",
+    title: "Communication and Presentation Skills for CEDT",
+    lede: "3 unit ตามโฟลเดอร์ที่มีเลขนำหน้าเรียงชัดเจน (00-04) เป็นวิชา CULI แยกจากภาค CEDT ให้เกรดแบบ norm-referenced (T-score) ไม่ใช่เกณฑ์ตายตัว",
+    stats: [
+      { num: "30+55+15", label: "Final Exam+Assessments+Class scores" },
+      { num: "Norm-referenced", label: "เกรดแบบ T-score ไม่ใช่เกณฑ์ตายตัว" },
+      { num: "3 unit", label: "Job Interview / Group Meeting / Presentation" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Job Application / Job Interview", sub: "เรซูเม่ จดหมายสมัครงาน และฝึกสัมภาษณ์" },
+      { title: "Group Meeting", sub: "การประชุมและอภิปรายกลุ่ม" },
+      { title: "Solo Presentation", sub: "การนำเสนอเดี่ยว" },
+      { title: "Final Listening Exam", sub: "สอบฟังท้ายเทอม" }
+    ] } ],
+    note:
+      'วิชานี้สอนโดย <b>สถาบันภาษา จุฬาฯ (CULI)</b> ไม่ใช่ภาค CEDT — ให้เกรดแบบ <b>norm-referenced (T-score)</b> ต่างจากวิชาเอกทั่วไปที่ใช้เกณฑ์คะแนนตายตัว<br><br>' +
+      'ต้องลงทะเบียนแยกใน myCourseville ด้วย (รหัสผ่าน "CPS") — ⚠️ ถ้ามีแค่คะแนนสอบฟังท้ายเทอมโดยไม่มีคะแนน assessment/class เลย จะได้ F อัตโนมัติ',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/14u8lqUoqRTe1IehdO--fArq4bHaeSK_V" },
+      { label: "🖥️ Job Interview", href: "https://drive.google.com/drive/folders/1-sqwmvyVsS3do_qgMkzQzSFOX5cdAXeG" },
+      { label: "🖥️ Group Meeting", href: "https://drive.google.com/drive/folders/1BbSA0-pvOviuYSGZ32iCpOqvDmouRJ48" },
+      { label: "🖥️ Solo Presentation", href: "https://drive.google.com/drive/folders/1nacA4SQcv__-DNYvX11lIYnAbrL3yxS8" },
+      { label: "📝 Final Exam", href: "https://drive.google.com/drive/folders/1ViskeYI_MYTRTCkZnM0cVwJ7gB6NvAwp" }
+    ]
+  },
+
+  comnet: {
+    code: "2110471",
+    title: "Computer Network",
+    lede: "6 บทจากสไลด์เลขนำหน้าตรงตามโครงสร้างหนังสือ Kurose & Ross พร้อม Lab คู่ขนานทุกบทใหญ่",
+    stats: [
+      { num: "4×15+15+25", label: "4 Exams+Final Lab Exam+Labs&Review" },
+      { num: "6 บท", label: "ตามโครงสร้าง Kurose & Ross" },
+      { num: "สอบ on-site เท่านั้น", label: "ขาด Lab ไม่เช็คชื่อ = 0 คะแนน lab นั้น" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Introduction", sub: "ภาพรวมเครือข่ายคอมพิวเตอร์" },
+      { title: "Application Layer", sub: "HTTP, Email, DNS, P2P, CDN, Socket Programming" },
+      { title: "Transport Layer", sub: "UDP, reliable data transfer, TCP, congestion control, QUIC" },
+      { title: "Network Layer: Data Plane", sub: "Router internals, IP datagram, IPv4, NAT, IPv6" },
+      { title: "Network Layer: Control Plane", sub: "SDN, routing protocols, OSPF, BGP, ICMP" },
+      { title: "Link Layer", sub: "เลเยอร์เชื่อมโยงข้อมูล" }
+    ] } ],
+    note:
+      'ลำดับบทตรงตามโครงสร้างหนังสือ <b>Kurose & Ross, Computer Networking: A Top-Down Approach (8th Ed.)</b> — มี Lab คู่ขนานหลังแต่ละบทใหญ่ (Lab 1 หลัง Application Layer, Lab 2 หลัง Transport/Network Data Plane, Lab 3 หลัง Network Control Plane) ครอบคลุม Packet Tracer, Wireshark, IPv4 subnetting, router config<br><br>' +
+      '⚠️ วิชานี้เรียน<b>คู่ขนาน/สลับคาบกันจริงในตารางเรียน</b>กับ Operation System (แชร์ time slot เดียวกัน) — สอบทุกครั้ง on-site เท่านั้น ขาด Lab โดยไม่เช็คชื่อ = 0 คะแนน lab นั้น',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1V_qkVYpW3XqnkJSaLAqYQl5rrrNd3fjQ" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1TbgZrePmCwe8xaK0b2M-_X4ovHHxDLi6" },
+      { label: "🧪 Lab", href: "https://drive.google.com/drive/folders/1F2G-1cXuI4LLFh6jRcQ5v1upVOdnumM5" },
+      { label: "📚 Lab Exam Preparation", href: "https://drive.google.com/drive/folders/1fogl0yH2mLi50QQwT56PEzmv8f30BXzr" }
+    ]
+  },
+
+  os: {
+    code: "2110313",
+    title: "Operation System and System Programs",
+    lede: "13 หัวข้อจากสไลด์เลขนำหน้า (ขาดหมายเลข 07 — น่าจะ Deadlock) พร้อม Activity คู่ขนานในบางหัวข้อ",
+    stats: [
+      { num: "4×15+40", label: "4 Exams+Activities" },
+      { num: "A≥90 ... F<60", label: "เกณฑ์เกรดแบบ absolute" },
+      { num: "13 หัวข้อ", label: "ขาดหมายเลข 07 ในโฟลเดอร์ Slide" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Introduction", sub: "ภาพรวมระบบปฏิบัติการ" },
+      { title: "System Structure", sub: "โครงสร้างของระบบปฏิบัติการ" },
+      { title: "Process Concept & RPC", sub: "แนวคิดโพรเซสและ Remote Procedure Call" },
+      { title: "Multithreaded Programming", sub: "การเขียนโปรแกรมแบบหลายเธรด" },
+      { title: "Scheduling", sub: "การจัดตารางเวลา CPU" },
+      { title: "Synchronization", sub: "การประสานเวลาระหว่างโพรเซส/เธรด" },
+      { title: "Memory Management", sub: "การจัดการหน่วยความจำ" },
+      { title: "Virtual Memory", sub: "หน่วยความจำเสมือน" },
+      { title: "File System", sub: "ระบบไฟล์" },
+      { title: "File System Implementation", sub: "การพัฒนาระบบไฟล์" },
+      { title: "FUSE", sub: "Filesystem in Userspace" },
+      { title: "Kernel Module", sub: "โมดูลระดับเคอร์เนล" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อตรงจากชื่อไฟล์สไลด์ที่มีเลขนำหน้า (01-13) แต่โฟลเดอร์ขาดไฟล์หมายเลข <b>07</b> ไป (คาดว่าเป็นหัวข้อ Deadlock ซึ่งปกติอยู่ระหว่าง Synchronization กับ Memory Management)<br><br>' +
+      'Activity (งานปฏิบัติ) มีเฉพาะบางหัวข้อ (03, 04, 10, 11, 13) ทำเป็นกลุ่ม 3 คน เช็คชื่อตั้งแต่ Activity 3 เป็นต้นไป ส่งช้าหัก 1 คะแนนต่อครั้ง<br><br>' +
+      '⚠️ วิชานี้เรียน<b>คู่ขนาน/สลับคาบกันจริงในตารางเรียน</b>กับ Computer Network — สอบทุกครั้ง on-site เท่านั้น',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1PBv2TPl8x0lqbzelBc-n23rOCFXsyYx7" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1iO5CIit_9wNIFVqDY8VnVQOX8LR7xWMh" },
+      { label: "🧪 Activity", href: "https://drive.google.com/drive/folders/1snKmROz8QObpa5x8hn3-Gv5u29B0gYFw" },
+      { label: "🎥 Video Linux Activity", href: "https://drive.google.com/drive/folders/1Vn67HVzzNo7Nn7nzT0SyzbBgQnNA0KfP" }
+    ]
+  },
+
+  db: {
+    code: "2110322",
+    title: "Database Systems",
+    lede: "9 หัวข้อจากโฟลเดอร์ Slide จริง ตรงกับเนื้อหาในซิลลาบัส 2025 — เกรดอิงกลุ่ม (curve) ไม่ใช่เกณฑ์ S/S* ตายตัวแบบ Y1/1",
+    stats: [
+      { num: "30+15+20", label: "Exam1+Exam2+Exam3" },
+      { num: "อิงกลุ่ม (Curve)", label: "ต่างจาก Y1/1 ที่ใช้เกณฑ์ S/S* ตายตัว" },
+      { num: "9 หัวข้อ", label: "ตามลำดับสไลด์จริง" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Overview of Database Systems", sub: "ภาพรวมระบบฐานข้อมูล" },
+      { title: "Data Modeling using The ER Model", sub: "การจำลองข้อมูลด้วย Entity-Relationship" },
+      { title: "The Relational Model and Relational Database Design", sub: "แบบจำลองเชิงสัมพันธ์" },
+      { title: "Normal Forms", sub: "การแปลงรูปบรรทัดฐาน" },
+      { title: "Relational Algebra and Relational Calculus", sub: "พีชคณิตและแคลคูลัสเชิงสัมพันธ์" },
+      { title: "Introduction to SQL (PostgreSQL)", sub: "SQL เบื้องต้นด้วย PostgreSQL" },
+      { title: "Stored Routines (Functions and Procedures)", sub: "ฟังก์ชันและ procedure ใน PostgreSQL" },
+      { title: "MongoDB", sub: "ฐานข้อมูลแบบ NoSQL" },
+      { title: "Storage and Indexing", sub: "การจัดเก็บและการทำดัชนี" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อตรงจากโฟลเดอร์ Slide ปี 2025 — เกณฑ์คะแนน<b>อิงกลุ่ม (curve-based)</b> ต่างจากวิชา Y1/1 ที่ใช้เกณฑ์ S/S* ตายตัว มีบทเรียนแบบ grader (Exam2 ตรวจด้วยระบบ) ปนกับข้อเขียน<br><br>' +
+      '⚠️ โฟลเดอร์ Exercise ไม่ครบ (มีแค่ 2023_Exercise_01/02/03/07 กับ 2025_Exercise_04/06/07 ไม่มีเลข 05 และไม่มีไฟล์ปี 2024 เลย) — เรียนในห้องเท่านั้น เช็คชื่อสุ่มโดย TA ให้คนอื่นเซ็นแทน = 0 คะแนนเข้าเรียน',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1mEvh7Ck7f-fNIwDi0RF_ROgNzcv-43N6" },
+      { label: "🧪 Exercise", href: "https://drive.google.com/drive/folders/1pRtLcX38wkn_Irk4ikqYL0IlJ7-Gsx71" },
+      { label: "🧪 Grader Practice", href: "https://drive.google.com/drive/folders/1y3Fk8qYoFzEfxa6JExsNDQIvUDeaJ1_V" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1hwXKC7HDIHk37Iars1GLPdv7Vpf-J_WH" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1rB8FRpJgOWbBHmTTwfnr5PmOGbJy2eWH" },
+      { label: "📋 Summary", href: "https://drive.google.com/drive/folders/1pp8iy8qLs_4zbxTyn089TUVc-fuWFdRr" }
+    ]
+  },
+
+  progmethod: {
+    code: "2110215",
+    title: "Programming Methodology",
+    lede: "ลำดับจากซิลลาบัส 2025 (ตาราง 21 session) จับคู่กับสไลด์ 00-07 (Java + JavaFX + JUnit) — ต่อยอดจาก Computer Programming",
+    stats: [
+      { num: "15+5+20+30+30", label: "Lab+Attendance+Project+Midterm+Final" },
+      { num: "A 85 / F <50", label: "เกณฑ์เกรดแบบ % ตายตัว" },
+      { num: "Prereq 2110104", label: "ต้องผ่าน Computer Programming ก่อน" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Basic Java & Installation", sub: "ติดตั้ง JDK, IntelliJ CE, SceneBuilder" },
+      { title: "OOP + Exception", sub: "แนวคิด OOP และการจัดการ Exception (+ UML เบื้องต้น)" },
+      { title: "Inheritance + JUnit", sub: "การสืบทอดคลาสและการเขียนเทสต์" },
+      { title: "Abstract Class", sub: "คลาสนามธรรม + ฝึกเขียน JUnit" },
+      { title: "Interface (Polymorphism)", sub: "อินเทอร์เฟซและพหุสัณฐาน" },
+      { title: "GUI (JavaFX)", sub: "การสร้างส่วนติดต่อผู้ใช้ด้วย JavaFX" },
+      { title: "Thread", sub: "การเขียนโปรแกรมแบบมัลติเธรด" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อจากตารางสอน 21 session ในซิลลาบัส 2025 จับคู่กับไฟล์ในโฟลเดอร์ Slide (00_Introduction ถึง 07_JavaFX) — ใช้ภาษา Java เน้น TDD ผ่าน JUnit<br><br>' +
+      '⚠️ ต้องผ่าน <b>2110104 Computer Programming</b> มาก่อน และเข้าเรียน<b>ต่ำกว่า 80%</b> จะถูกตัดสิทธิ์สอบ Final',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1wnNeYc7cU_DffYK83guEicrKAY4e-83b" },
+      { label: "📚 Exam Preparation", href: "https://drive.google.com/drive/folders/1d5Rium0QBeGaZEq_QG4gulD3Lrbjkrjg" },
+      { label: "🛠️ Installation & Preparation", href: "https://drive.google.com/drive/folders/1mLgdQSPDSl0K_fpQjhu-jgbfdcUSqLV6" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1ytwarbd0eFymPuhfnIDx-NJO12Qx9x2_" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1-ROdWWNLSOUNRqCnHMe8z_68XHFTXrB2" },
+      { label: "📋 Summary", href: "https://drive.google.com/drive/folders/1DvTE7wmwvBH71LY6tzMvdQpWy5m3T6Ja" }
+    ]
+  },
+
+  backend: {
+    code: "2110503",
+    title: "Software Development Practice (Backend)",
+    lede: "15 chapter จากสไลด์จริง ตรงกับตาราง 14 session ในซิลลาบัส — ทีม/โปรเจกต์เดียวกันต่อยอดไปวิชา Frontend และ Software Engineer/Lab",
+    stats: [
+      { num: "30+35+35", label: "Quiz+Assignment+Term Project" },
+      { num: "หัก 10% ถ้าส่งช้า", label: "ส่งหลังเที่ยงคืนวันครบกำหนด = 0 คะแนน" },
+      { num: "15 chapter", label: "Chapter00-15 ตามสไลด์" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "SRS & UI", sub: "Software Requirement Spec และการออกแบบ UI" },
+      { title: "DB Designs", sub: "การออกแบบฐานข้อมูล" },
+      { title: "NoSQL", sub: "แนวคิดฐานข้อมูลแบบ NoSQL" },
+      { title: "NodeJS Setup & GIT", sub: "ตั้งค่า Node.js และ Git" },
+      { title: "REST & REST API", sub: "หลักการ REST และการสร้าง API" },
+      { title: "Postman & MongoDB", sub: "ทดสอบ API ด้วย Postman + ใช้งาน MongoDB" },
+      { title: "Authentication", sub: "ระบบยืนยันตัวตน" },
+      { title: "Relationship & Authorization", sub: "ความสัมพันธ์ข้อมูลและการกำหนดสิทธิ์" },
+      { title: "SQL & REST + SQL", sub: "เชื่อม REST API กับฐานข้อมูล SQL" },
+      { title: "Security & OpenAPI", sub: "ความปลอดภัยและมาตรฐาน OpenAPI" },
+      { title: "Deployment & System Testing", sub: "การ deploy และทดสอบระบบ" }
+    ] } ],
+    note:
+      'ลำดับ chapter ตรงจากโฟลเดอร์ Slide (Chapter00-15) เทียบกับตาราง 14 session ในซิลลาบัส — มี Chapter17 "Intro to LLM in SW Dev" แทรกไว้ (ไม่มีคะแนน quiz/assignment) และ Chapter16 หายไปจากสไลด์ (คาดว่าเป็นของวิชา Software Engineer ที่ใช้เลข chapter ต่อเนื่องกัน)<br><br>' +
+      'มีตำราหลักเขียนโดยผู้สอนเอง ("ฝึกพัฒนาซอฟต์แวร์ส่วนหลัง: The Backend") — ไม่มีโฟลเดอร์ Grader/Exam เก่าเหมือนวิชา Y1/1',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1U15gyRw57mACu8Fl_QWtIprqR09W3BF7" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1R6xUGvhnIwtUeqs8gf-MbL8wMIXpUvwX" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1Bqg0GvlnAfM6tLDydfOPn4WmmzQoy2gj" }
+    ]
+  },
+
+  frontend: {
+    code: "ไม่ระบุ",
+    title: "Software Development Practice II (Frontend)",
+    lede: "มีแค่โฟลเดอร์ Slide เดียว ไม่มี Course Syllabus เลยในโฟลเดอร์นี้ — ไม่พบรหัสวิชา/เกณฑ์ให้คะแนนจากเอกสาร",
+    stats: [
+      { num: "ไม่พบ", label: "รหัสวิชา (ไม่มี Course Syllabus ในโฟลเดอร์)" },
+      { num: "ไม่พบ", label: "เกณฑ์ให้คะแนน (ไม่มี Course Syllabus)" },
+      { num: "15 หัวข้อ", label: "ตามลำดับสไลด์ 00-14" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Class Orientation", sub: "ปฐมนิเทศวิชา" },
+      { title: "Web Dev Fundamentals", sub: "พื้นฐานการพัฒนาเว็บ" },
+      { title: "JavaScript / TypeScript", sub: "ภาษาที่ใช้ฝั่ง frontend" },
+      { title: "React Framework", sub: "เริ่มต้นใช้งาน React" },
+      { title: "Pages, Props, Style", sub: "โครงสร้างหน้าเว็บและการจัดสไตล์" },
+      { title: "Form, Interaction, Event", sub: "ฟอร์มและการจัดการ event" },
+      { title: "React State", sub: "การจัดการ state ใน React" },
+      { title: "Router & Navigation", sub: "การนำทางระหว่างหน้า" },
+      { title: "Hooks", sub: "React Hooks" },
+      { title: "Data Fetching", sub: "การดึงข้อมูลจาก API" },
+      { title: "Data Posting", sub: "การส่งข้อมูลไปยัง API" },
+      { title: "Redux", sub: "การจัดการ state ระดับแอป" },
+      { title: "Advanced React", sub: "เทคนิคขั้นสูงใน React" },
+      { title: "Testing", sub: "การทดสอบ frontend" },
+      { title: "Testing & Deploy", sub: "ทดสอบและ deploy ระบบจริง" }
+    ] } ],
+    note:
+      '⚠️ โฟลเดอร์วิชานี้ใน Starter Kit มี<b>แค่ Slide อย่างเดียว</b> ไม่มี Course Syllabus เหมือนวิชาอื่นเลย — รหัสวิชาและเกณฑ์ให้คะแนนหาไม่ได้จากเอกสารที่มี ไม่ได้เดาใส่ให้ ควรถามรุ่นพี่หรือเช็คกับภาคตรง ๆ<br><br>' +
+      'ลำดับหัวข้อยังเชื่อถือได้ (สไลด์มีเลขนำหน้าเรียงชัดเจน 00-14) เป็นสาย React ตั้งแต่พื้นฐานจนถึง testing/deploy',
+    resources: [
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1McSLvXm8eHQbWCBpDiRsrimPwdDjc_bA" }
+    ]
+  },
+
+  softeng: {
+    code: "2110423",
+    title: "Software Engineer",
+    lede: "ซิลลาบัส 2025 เป็นเอกสาร deliverable/rubric ของ Team Project ไม่ใช่ประมวลรายวิชาแบบปกติ — ไม่มีสัดส่วนคะแนนบรรยาย/สอบระบุไว้",
+    stats: [
+      { num: "100% Project", label: "ให้คะแนนจาก deliverable ทั้งหมด ไม่มีสอบ" },
+      { num: "17 หัวข้อ", label: "ตามลำดับสไลด์จริง" },
+      { num: "Trimmed mean", label: "peer evaluation หักคะแนนตามสัดส่วนการมีส่วนร่วม" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Intro to SDLC", sub: "วงจรพัฒนาซอฟต์แวร์" },
+      { title: "Intro to SCRUM", sub: "กระบวนการ Agile/SCRUM" },
+      { title: "SW Project", sub: "ภาพรวมโปรเจกต์ซอฟต์แวร์" },
+      { title: "Requirements Determination", sub: "การรวบรวมความต้องการ" },
+      { title: "Business Process & Structural Modeling", sub: "การจำลองกระบวนการธุรกิจ" },
+      { title: "How to do SW Design", sub: "แนวทางการออกแบบซอฟต์แวร์" },
+      { title: "UI", sub: "การออกแบบส่วนติดต่อผู้ใช้" },
+      { title: "Architectural Styles", sub: "รูปแบบสถาปัตยกรรมซอฟต์แวร์" },
+      { title: "Software Testing", sub: "การทดสอบซอฟต์แวร์" },
+      { title: "API Design", sub: "การออกแบบ API" },
+      { title: "Docker", sub: "การใช้งาน container" },
+      { title: "CI/CD, DevOps, GitActions", sub: "automation การ build/deploy" },
+      { title: "Design for Security", sub: "การออกแบบเพื่อความปลอดภัย" },
+      { title: "SCM", sub: "Software Configuration Management" },
+      { title: "SQA", sub: "Software Quality Assurance" },
+      { title: "SW Maintenance", sub: "การบำรุงรักษาซอฟต์แวร์" },
+      { title: "ISO29110", sub: "มาตรฐานกระบวนการซอฟต์แวร์สำหรับทีมเล็ก" }
+    ] } ],
+    note:
+      'วิชานี้เป็น<b>ตัวต่อจาก Backend/Frontend</b> — ใช้ทีมและ Functional Requirements เดียวกันมาต่อยอด ให้คะแนนจาก deliverable ทั้งหมด (product backlog, sprint backlog, demo, Docker compose ฯลฯ) ไม่มีสอบข้อเขียน<br><br>' +
+      '⚠️ Peer evaluation ใช้สูตร <b>trimmed mean</b> หักคะแนนตามสัดส่วนการมีส่วนร่วม: participation 75-100% ไม่หัก, 50-75% หัก 20% ของคะแนนกลุ่ม, 25-50% หัก 50%, ต่ำกว่า 25% ได้ 0 คะแนน',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1TTn0ZjmO1fpsWSE9KbZFMI5DTAzN61nX" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1TeuD6xAX1JZYvDCr-z3oD_0fROqcCjbH" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1Ji-L4R4dS4Op6AqYQrT6He-7tulDU6SL" },
+      { label: "📋 Summary", href: "https://drive.google.com/drive/folders/1BmN-tH3d6Tg0PBo1Utwi0rfVEaunh8zn" }
+    ]
+  },
+
+  softenglab: {
+    code: "2110426",
+    title: "Software Engineer Lab",
+    lede: "ต่อเนื่องจาก Software Engineer ใช้ทีม/โปรเจกต์เดียวกัน ให้เกรดแบบ S/U เท่านั้น (ต้อง ≥70% ถึงจะได้ S)",
+    stats: [
+      { num: "S/U only", label: "ต้อง ≥70% ถึงผ่าน (S) ไม่มีเกรดตัวอักษร" },
+      { num: "3 ชม./สัปดาห์", label: "ปฏิบัติการล้วน ไม่มีบรรยาย" },
+      { num: "ข้อมูลไม่ครบ", label: "syllabus แสดงตารางเซสชันได้แค่บางส่วน" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Course Overview & Group Formation", sub: "รวมทีมย่อยจาก Backend/Frontend เป็น 1 ทีม กำหนด Functional Requirement เพิ่ม" },
+      { title: "Planning Poker & Sprint Backlog", sub: "ฝึก estimate งานและทำ backlog ใน Excel" },
+      { title: "UML Use-case Diagram", sub: "ฝึกเขียน use-case diagram และคำอธิบาย" }
+    ] } ],
+    note:
+      'วิชานี้เป็น<b>ภาคปฏิบัติต่อจาก Software Engineer (2110423)</b> ใช้ทีมและโปรเจกต์เดียวกัน ให้เกรดแบบ S/U (ต้องได้ ≥70% ถึงจะผ่าน)<br><br>' +
+      '⚠️ ดึงตารางเซสชันจากซิลลาบัสได้ไม่ครบทั้งหมด (PDF แสดงได้แค่บางส่วน) — หัวข้อที่ลงไว้เป็นแค่ 3 เซสชันแรกที่ยืนยันได้ ลำดับที่เหลือให้เช็คกับ Course Syllabus โดยตรงเพิ่ม',
+    resources: [
+      { label: "✅ Assignment Solution", href: "https://drive.google.com/drive/folders/1qsAAz_bw3PEgS0DdBq1xJNh6p7Mx6pNr" },
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1e2WtHpPKykqpgwkmLw-lIr41ofXL_4iT" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1-K5zv1UNxf24aeadiu1n30AZJLTqb0MM" }
+    ]
+  },
+
+  cem: {
+    code: "ไม่ระบุ",
+    title: "Computer Engineering Mathematics",
+    lede: "แบ่ง 2 ช่วง — Fundamental (ลิงก์วิดีโอภายนอก ไม่มีสไลด์) กับ Eigenthings/SVD (มีสไลด์ในโฟลเดอร์ SVD Slide) ไม่พบรหัสวิชาและเกณฑ์คะแนนจากเอกสารที่มี",
+    stats: [
+      { num: "ไม่พบ", label: "รหัสวิชา (ไม่มีในซิลลาบัส/ไฟล์)" },
+      { num: "ไม่พบ", label: "เกณฑ์ให้คะแนน" },
+      { num: "6+7 หัวข้อ", label: "Fundamental (วิดีโอ) + Eigenthings/SVD (สไลด์)" }
+    ],
+    groups: [
+      { name: "Fundamental", topics: [
+        { title: "Intro 1", sub: "Linear combination, span, column space (วิดีโอภายนอก ไม่มีสไลด์)" },
+        { title: "Intro 2", sub: "Linear function, nullspace" },
+        { title: "RRE to Solutions", sub: "Reduced row echelon form กับการหาคำตอบ" },
+        { title: "Intro 3", sub: "Basis, linear independence" },
+        { title: "Intro 4", sub: "Subspace, dimension, การหา basis" },
+        { title: "Intro 5", sub: "Row space ตั้งฉากกับ nullspace" }
+      ] },
+      { name: "Eigenthings and SVD", topics: [
+        { title: "Subspaces Recap & Linear Least Squares", sub: "ทบทวน subspace + ปัญหา least squares" },
+        { title: "Intro Eigenvalue/Eigenvector", sub: "ค่าและเวกเตอร์เฉพาะเบื้องต้น" },
+        { title: "Eigenvalue/Eigenvector Computation & Eigendecomposition", sub: "การคำนวณและแยกส่วนไอเกน" },
+        { title: "Intro to SVD", sub: "Singular Value Decomposition เบื้องต้น" },
+        { title: "SVD Computation", sub: "การคำนวณ SVD" },
+        { title: "SVD Computation & Pseudo-inverse", sub: "ต่อการคำนวณ SVD + Pseudo-inverse" },
+        { title: "Pseudo-inverse", sub: "Pseudo-inverse ต่อ" }
+      ] }
+    ],
+    note:
+      '⚠️ ไม่พบรหัสวิชาและเกณฑ์ให้คะแนนในเอกสารที่มีเลย — ไม่ได้เดาใส่ให้ ควรถามรุ่นพี่หรือเช็คกับภาคตรง ๆ<br><br>' +
+      'ช่วง Fundamental ไม่มีไฟล์สไลด์ มีแค่ลิงก์วิดีโอภายนอก (bit.ly ในซิลลาบัส) ซึ่งเสี่ยงลิงก์เสียได้ ช่วง Eigenthings/SVD มีสไลด์ในโฟลเดอร์ SVD Slide แต่จำนวนไฟล์ (7 ไฟล์) กับจำนวนวิดีโอที่ระบุในซิลลาบัสไม่ตรงกันเป๊ะ ลำดับช่วงนี้จึงเป็นการประมาณ ไม่ใช่ 1:1 ที่ชัวร์',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1GgSp4yRtitb4yGIfuiTQSzpqACpEFaZ6" },
+      { label: "📝 CP Exam", href: "https://drive.google.com/drive/folders/1lQwq4Rn9vGjKhxZxgT_lpho8lkqcNd8f" },
+      { label: "🧪 Exercise", href: "https://drive.google.com/drive/folders/1nivDD_5TonpP_NcENYqTKezLfWs54SAs" },
+      { label: "📝 Quiz", href: "https://drive.google.com/drive/folders/1HMOpIel8WV-jL9EohHRiy-2mjCamXdQu" },
+      { label: "🖥️ SVD Slide", href: "https://drive.google.com/drive/folders/14zX1ntuXS2kBuhGtiC6dwXFqoEl0yB7L" },
+      { label: "📖 Textbook", href: "https://drive.google.com/drive/folders/14McLeraC7GaSV8jxcA2KxA8ZBBMt7YNo" }
+    ]
+  },
+
+  cem2: {
+    code: "2110203",
+    title: "Computer Engineering Mathematics II",
+    lede: "4 สายเนื้อหาคู่ขนาน (Signal 1/2, Stat, Optimization) สอนสลับกันในสัปดาห์เดียวกันจริง — ลำดับนี้รวมทุกสายเป็นเส้นเดียวจากตารางสอน",
+    stats: [
+      { num: "10+10+20×2+20+20", label: "Participation+HW+Signal×2+Stat+Optimization" },
+      { num: "A≥80 / F<50", label: "เกณฑ์เกรดแบบ % (ปรับลดได้ ห้ามปรับขึ้น)" },
+      { num: "4 สาย", label: "Signal / Stat / Optimization คู่ขนานกัน" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Signal & Transformation Intro", sub: "เกริ่นนำสัญญาณและการแปลง" },
+      { title: "Sampling / Estimation", sub: "การสุ่มตัวอย่างและการประมาณค่า" },
+      { title: "Convolution", sub: "การคอนโวลูชัน" },
+      { title: "Hypothesis Testing / NHST", sub: "การทดสอบสมมติฐานเชิงสถิติ" },
+      { title: "CTFT", sub: "Continuous-Time Fourier Transform" },
+      { title: "A/B Testing", sub: "การทดสอบเปรียบเทียบ A/B" },
+      { title: "Multi-Arm Bandits", sub: "ปัญหา multi-arm bandit" },
+      { title: "DTFT", sub: "Discrete-Time Fourier Transform" },
+      { title: "Linear Programming", sub: "การโปรแกรมเชิงเส้น" },
+      { title: "DFT", sub: "Discrete Fourier Transform" },
+      { title: "Simplex / Two-Phase Method", sub: "วิธี Simplex และ Two-Phase" },
+      { title: "Signal Applications", sub: "การประยุกต์ใช้สัญญาณ" },
+      { title: "Integer Programming", sub: "การโปรแกรมเชิงจำนวนเต็ม" }
+    ] } ],
+    note:
+      'ⓘ วิชานี้มี <b>4 สายเนื้อหาคู่ขนาน</b> (Signal 1, Signal 2, Stat, Optimization) สอนสลับวันกันจริงในสัปดาห์เดียวกัน — ลำดับที่ลงไว้คือการรวมทุกสายเป็นเส้นเดียวตามตารางสอน ถ้าอยากไล่ทีละสายให้ดูเลขไฟล์ในแต่ละโฟลเดอร์ย่อยแทน<br><br>' +
+      'ส่งงานช้าหัก 10% ภายใน 6 ชม., หัก 20% ภายใน 24 ชม., หลังจากนั้น 0 คะแนน',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/15A0PUrAqg7YAszB5u-fi0d4DIzWThvjX" },
+      { label: "🖥️ Optimization", href: "https://drive.google.com/drive/folders/1rmlcsrdueGJGCS1N50cXusjxQzRM6b_n" },
+      { label: "🖥️ Signal 1", href: "https://drive.google.com/drive/folders/1KyQcUWreTiHWdu4lbNLGlyIP7vo2jL9d" },
+      { label: "🖥️ Signal 2", href: "https://drive.google.com/drive/folders/1UNi89zcmyMgLFzM-qlWKsFpfneekTIv9" },
+      { label: "🖥️ Stat", href: "https://drive.google.com/drive/folders/1JmRDmgJVlJfZAn9aml_GobbYkIgsc82d" }
+    ]
+  },
+
+  embedded: {
+    code: "ไม่ระบุ",
+    title: "Embedded System",
+    lede: "11 หัวข้อจากสไลด์เลขนำหน้าเรียงชัดเจน (00-10) — ไม่มี Course Syllabus ในโฟลเดอร์เลย ไม่พบรหัสวิชา/เกณฑ์คะแนน",
+    stats: [
+      { num: "ไม่พบ", label: "รหัสวิชา (ไม่มี Course Syllabus)" },
+      { num: "ไม่พบ", label: "เกณฑ์ให้คะแนน" },
+      { num: "11 หัวข้อ", label: "ตามลำดับสไลด์ 00-10" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Introduction", sub: "ภาพรวมระบบฝังตัว" },
+      { title: "History and Evolution", sub: "ประวัติและวิวัฒนาการ" },
+      { title: "Diodes", sub: "ไดโอด" },
+      { title: "MOSFETs", sub: "ทรานซิสเตอร์ MOSFET" },
+      { title: "Op Amps", sub: "วงจรขยายเชิงปฏิบัติการ" },
+      { title: "Control Loop / PID", sub: "วงจรควบคุมและ PID" },
+      { title: "I/O, Interrupt, DMA", sub: "อินพุตเอาต์พุต การขัดจังหวะ และ DMA" },
+      { title: "Communication Protocols", sub: "โพรโทคอลการสื่อสาร" },
+      { title: "Booting Process", sub: "กระบวนการบูตระบบ" },
+      { title: "Verilog", sub: "ภาษาออกแบบวงจรดิจิทัล" },
+      { title: "PCI", sub: "บัส PCI" }
+    ] } ],
+    note:
+      '⚠️ โฟลเดอร์วิชานี้<b>ไม่มี Course Syllabus เลย</b> — ไม่พบรหัสวิชาและเกณฑ์ให้คะแนนจากเอกสารที่มี เป็นวิชาที่ข้อมูลไม่ครบที่สุดในเทอมนี้<br><br>' +
+      'โฟลเดอร์ Exam Preparation มีแค่โจทย์/เฉลยของหัวข้อ Diodes/MOSFETs เท่านั้น (หัวข้อ 2-3 จาก 11) ส่วนโฟลเดอร์ Lab เลขกระโดดข้าม 06 ไป',
+    resources: [
+      { label: "📚 Exam Preparation", href: "https://drive.google.com/drive/folders/1AY81GAp03SQqKD-s8FWSCDvwX7yVYd3z" },
+      { label: "🧪 Lab", href: "https://drive.google.com/drive/folders/14HR90ZaBHTOfyjG3NBS0sxYnWPIUG2JH" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1AH_MlaikcLO-ZKQuTes3sG4jLU2ioWH3" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1lvhN-IYs0wyos2dzNUaBiqC8dAL75rTO" }
+    ]
+  },
+
+  english: {
+    code: "5500203",
+    title: "Essential English for CEDT",
+    lede: "ลำดับจากตาราง 17 สัปดาห์ในซิลลาบัส อิงตาม unit ของตำรา (3, 5, 7, 11) ไม่มีสไลด์เลขนำหน้าเหมือนวิชาสายวิศวะ",
+    stats: [
+      { num: "25+25+20+10+10+10", label: "Midterm+Final+Writing+Class/HW+Online+Attendance" },
+      { num: "A85-100 ... F<55", label: "เกณฑ์เกรด CULI" },
+      { num: "เข้าเรียน ≥80%", label: "ต่ำกว่านี้เสี่ยงตกวิชา" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Unit 3: Reading & Writing", sub: "Based on a true story / animation / Charlie Chaplin" },
+      { title: "Unit 5: Reading & Writing", sub: "หัวข้อเทคโนโลยีและความเป็นส่วนตัว" },
+      { title: "Unit 7: Reading & Writing", sub: "eBay, Freecycle Network, Girls Who Code" },
+      { title: "Unit 11: Reading & Writing", sub: "Time travel, Mars, การสูงวัย" }
+    ] } ],
+    note:
+      'วิชานี้สอนโดย <b>สถาบันภาษา จุฬาฯ (CULI)</b> เหมือนวิชา Communication and Presentation Skills — ลำดับหัวข้ออิงตาม unit ของตำรา ไม่ใช่สไลด์เลขนำหน้าแบบวิชาสายวิศวะ<br><br>' +
+      '⚠️ ต้องเข้าเรียน<b>อย่างน้อย 80%</b> ไม่งั้นเสี่ยงตกวิชา และถ้ามีแค่คะแนนสอบโดยไม่มีคะแนน task/activity เลยจะได้ F อัตโนมัติ',
+    resources: [
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/file/d/1AB23tDj9kX4vk7BA7sXJPfsYDTpcdbrs/view" },
+      { label: "📋 Mock", href: "https://drive.google.com/drive/folders/1BKiRH4bZKH88PSq95N5d_jBC32xFOrQs" },
+      { label: "📖 Textbook", href: "https://drive.google.com/drive/folders/1W-iNQXGbtCxyZtb0VKHlYkMPZ07iy19q" },
+      { label: "✅ Writing Assignment (เฉลยแนะนำ)", href: "https://drive.google.com/drive/folders/127ltkpSw-pvkyFLfcirhsv0J2naF34WC" },
+      { label: "📋 Writing Rubric", href: "https://drive.google.com/file/d/1F4EItUVbp3p3TI_S7Yp05r-RVR2Uaiir/view" }
+    ]
+  },
+
+  dsde: {
+    code: "2110403",
+    title: "Introduction to Data Science and Data Engineering",
+    lede: "3 โมดูล (DS/DE/VIZ) คนละอาจารย์ สอนต่อกันเป็นบล็อกครึ่งหลังของเทอม — มี grader จริงและ GitHub repo ให้ใช้",
+    stats: [
+      { num: "5+30+30+20+15", label: "Attendance+Midterm(Lab)+Final(Lab)+Assignment+Project" },
+      { num: "dsde.nattee.net", label: "Grader ตัวจริงของวิชานี้" },
+      { num: "3 โมดูล", label: "DS / DE / VIZ คนละอาจารย์" }
+    ],
+    groups: [
+      { name: "DS", topics: [
+        { title: "Introduction + Basic Python", sub: "ภาพรวม Data Science และ Python เบื้องต้น" },
+        { title: "Pandas", sub: "การจัดการข้อมูลด้วย Pandas" },
+        { title: "Data Preparation", sub: "การเตรียมข้อมูล" },
+        { title: "Traditional ML (1)", sub: "Machine Learning แบบดั้งเดิม ตอน 1" },
+        { title: "Traditional ML (2)", sub: "Machine Learning แบบดั้งเดิม ตอน 2" },
+        { title: "Traditional ML (3)", sub: "Machine Learning แบบดั้งเดิม ตอน 3" },
+        { title: "Deep Learning & Gen AI / MLOps Monitoring", sub: "หัวข้อขั้นสูง + MLflow" }
+      ] },
+      { name: "DE", topics: [
+        { title: "Big Data Architecture & Storage", sub: "สถาปัตยกรรมและการจัดเก็บข้อมูลขนาดใหญ่" },
+        { title: "Web Scraping", sub: "การดึงข้อมูลจากเว็บ" },
+        { title: "Data Ingestion", sub: "การนำเข้าข้อมูล" },
+        { title: "Big Data Processing / Spark", sub: "การประมวลผลข้อมูลขนาดใหญ่ด้วย Spark" },
+        { title: "MLOps: Orchestration & Serving", sub: "Airflow, FastAPI, Seldon Core" }
+      ] },
+      { name: "VIZ", topics: [
+        { title: "Intro to Viz + BI + Storytelling", sub: "การแสดงผลข้อมูลและการเล่าเรื่องด้วยข้อมูล" },
+        { title: "Python Visualization", sub: "การแสดงผลข้อมูลด้วย Python" },
+        { title: "Graph & Spatial Analysis", sub: "การวิเคราะห์เครือข่ายและข้อมูลเชิงพื้นที่" }
+      ] }
+    ],
+    note:
+      'วิชานี้แบ่ง 3 โมดูลคนละอาจารย์ (DS, DE, VIZ) สอนเป็นบล็อกในครึ่งหลังของเทอม (สัปดาห์ 10-18) — มี <b>Midterm/Final แบบ Lab Test</b> คนละแบบกับวิชาอื่น<br><br>' +
+      'มีระบบ grader จริงที่ <b>dsde.nattee.net</b> พร้อม GitHub repo และ Discord ของวิชาให้เข้าไปดูเนื้อหา/ถามได้',
+    resources: [
+      { label: "🔐 dsde.nattee.net (Grader ตัวจริง)", href: "https://dsde.nattee.net/" },
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1kkg7bGJbdbU51mOhD7Srj5-Tp7PfUIV1" },
+      { label: "📁 Project", href: "https://drive.google.com/drive/folders/1NxNakqjVM0_sGnMU4PmYJyUq7MRnAMis" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1vhOsxlvf0Hoz2ERGq-maJQb7Wz5O8qeI" },
+      { label: "💬 Discord", href: "https://discord.gg/QF3aY46v6a" },
+      { label: "🐙 GitHub", href: "https://github.com/pvateekul/2110403_DSDE-CEDT_2024s1" }
+    ]
+  },
+
+  stats: {
+    code: "2110205",
+    title: "Statistics for Computer Engineering",
+    lede: "16 หัวข้อจากสไลด์เลขนำหน้าเรียงชัดเจนที่สุดในเทอมนี้ ตรงตามตารางสอนทุกสัปดาห์",
+    stats: [
+      { num: "10+10+40+40", label: "Participation+HW+Midterm+Final" },
+      { num: "A≥80 / F<50", label: "เกณฑ์เกรดเดียวกับ CEM II" },
+      { num: "16 หัวข้อ", label: "ตามลำดับสไลด์ 01-16" }
+    ],
+    groups: [ { name: null, topics: [
+      { title: "Introduction", sub: "ภาพรวมวิชาสถิติ" },
+      { title: "Counting", sub: "หลักการนับ" },
+      { title: "Basic Probability", sub: "ความน่าจะเป็นเบื้องต้น" },
+      { title: "Problem Solving", sub: "ฝึกแก้โจทย์ความน่าจะเป็น" },
+      { title: "Conditional Probability", sub: "ความน่าจะเป็นแบบมีเงื่อนไข" },
+      { title: "Bayes' Theorem", sub: "ทฤษฎีบทของเบย์" },
+      { title: "Discrete Random Variable", sub: "ตัวแปรสุ่มไม่ต่อเนื่อง" },
+      { title: "Discrete RV — Expected Value", sub: "ค่าคาดหมายของตัวแปรสุ่มไม่ต่อเนื่อง" },
+      { title: "Discrete RV — Variance", sub: "ความแปรปรวนของตัวแปรสุ่มไม่ต่อเนื่อง" },
+      { title: "Calculus Concept", sub: "แนวคิดแคลคูลัสที่ใช้ต่อ" },
+      { title: "Continuous Random Variable 1", sub: "ตัวแปรสุ่มต่อเนื่อง ตอน 1" },
+      { title: "Continuous Random Variable 2", sub: "ตัวแปรสุ่มต่อเนื่อง ตอน 2" },
+      { title: "Calculus & Continuous RV Problems", sub: "โจทย์รวมแคลคูลัสและตัวแปรสุ่มต่อเนื่อง" },
+      { title: "CLT, LLN, Poisson", sub: "Central Limit Theorem, Law of Large Numbers, Poisson" },
+      { title: "Joint Distribution", sub: "การแจกแจงร่วม" },
+      { title: "Correlation", sub: "สหสัมพันธ์" }
+    ] } ],
+    note:
+      'ลำดับหัวข้อตรงจากไฟล์สไลด์ 01-16 เรียงชัดเจนที่สุดในบรรดา 6 วิชาของเทอมนี้ — Midterm ครอบคลุมประมาณหัวข้อ 1-9, Final ครอบคลุมครึ่งหลัง<br><br>' +
+      'สอนโดยทีมอาจารย์และใช้นโยบายให้คะแนน/หักคะแนนช้าเดียวกับ <b>Computer Engineering Mathematics II</b> (หัก 10%/6ชม., 20%/24ชม.)',
+    resources: [
+      { label: "🧪 Assignment", href: "https://drive.google.com/drive/folders/1INDw0gxfI5vftv_N1NM_PlgQtNQtV7xd" },
+      { label: "📄 Course Syllabus", href: "https://drive.google.com/drive/folders/1TmG0lIBEInFgKSND4dacX3vrS2fu4gO-" },
+      { label: "📝 Pretest", href: "https://drive.google.com/drive/folders/18sLk6WwGsS8IKLlXzPGkggUd3QCYLYVR" },
+      { label: "🖥️ Slide", href: "https://drive.google.com/drive/folders/1u4oswYYVuUKv06MYb3EF-NUnKoirw-04" }
+    ]
   }
 
 };
 
+var TERMS = {
+  y11: {
+    title: "ปี 1 เทอม 1",
+    lede: "5 วิชาของเทอมแรก (ตามตารางเรียนจริงเทอม 1/69) — กดที่วิชาเพื่อดู checklist หัวข้อย่อยด้านใน ตัวเลขข้างชื่อวิชาคือ progress หัวข้อที่เช็คแล้ว",
+    sequence: [],
+    parallel: ["cp", "intro", "dcl", "ds", "dsa"],
+    parallelLabel: "ทั้ง 5 วิชาเรียนคู่ขนานกันได้ ไม่มีลำดับก่อนหลังบังคับ",
+    note: "Data Structures &amp; Algorithms (dsa) ตามหลักสูตรจริงอยู่ปี 1 เทอม 2 แต่ตารางเรียนจริงเทอม 1/69 มีสอน W14-W19 คาบเกี่ยวเทอม 1 ด้วย จึงจัดไว้ท้ายสุดของหน้านี้"
+  },
+  y31: {
+    title: "ปี 3 เทอม 1",
+    lede: "เทอมนี้ในเอกสารตอนนี้มีข้อมูลครบแค่วิชาเดียว ส่วนวิชาอื่นในเทอมยังไม่มีเอกสารใน Starter Kit",
+    sequence: ["techwriting"],
+    parallel: [],
+    note: "ข้อมูลมาจาก Course Syllabus เพียงไฟล์เดียว (ไม่มีสไลด์ให้ไล่) — วิชาอื่นที่เหลือในเทอมนี้ยังไม่มีเอกสารใน Starter Kit เลย"
+  },
+  y22: {
+    title: "ปี 2 เทอม 2",
+    lede: "4 วิชาของเทอมนี้ ไม่มีข้อบังคับเรื่องลำดับก่อนหลัง — <b>Computer Network</b> กับ <b>Operating System</b> เรียนคู่ขนานกันจริงในตารางเรียน (แชร์ time slot เดียวกัน) ส่วนอีก 2 วิชาแยกอิสระ",
+    sequence: ["comnet", "os", "aiml"],
+    parallel: ["commskills"],
+    parallelLabel: "วิชา CULI แยกอิสระ ไม่ผูกกับวิชาข้างบน",
+    note: "ตามหลักสูตรทางการไม่มีข้อบังคับเรื่องลำดับก่อนหลัง แต่ Computer Network กับ Operating System แชร์ตารางเรียนจริง เรียนคู่กันสะดวกสุด"
+  },
+  y12: {
+    title: "ปี 1 เทอม 2",
+    lede: "6 วิชา — <b>Software Development Practice (Backend)</b> ควรเรียนก่อน Frontend/Software Engineer/Lab เพราะใช้ทีมและโปรเจกต์เดียวกันต่อยอดกันจริง ส่วน Database Systems กับ Programming Methodology แยกอิสระ",
+    sequence: ["backend", "frontend", "softeng", "softenglab"],
+    parallel: ["db", "progmethod"],
+    parallelLabel: "เรียนคู่ขนานได้ ไม่ผูกกับสาย Software Dev Practice",
+    note: "ตามหลักสูตรทางการไม่มีข้อบังคับเรื่องลำดับก่อนหลัง แต่ Backend → Frontend → Software Engineer → Lab ใช้ทีม/โปรเจกต์ต่อเนื่องกันจริง เรียงตามนี้จะเห็นภาพการต่อยอดชัดสุด"
+  },
+  y21: {
+    title: "ปี 2 เทอม 1",
+    lede: "6 วิชา ไม่มีข้อบังคับเรื่องลำดับก่อนหลัง — บางวิชา (<b>Computer Engineering Mathematics</b>, <b>Embedded System</b>) ไม่มี Course Syllabus ในเอกสารเลย ข้อมูลจึงไม่ครบเท่าวิชาอื่นในเทอมนี้",
+    sequence: ["cem", "cem2", "stats"],
+    parallel: ["embedded", "english", "dsde"],
+    parallelLabel: "แยกอิสระ ไม่ผูกกับสายคณิตศาสตร์-สถิติ",
+    note: "ตามหลักสูตรทางการไม่มีข้อบังคับเรื่องลำดับก่อนหลัง จัดกลุ่ม Computer Engineering Mathematics / Mathematics II / Statistics ไว้ด้วยกันเพราะเป็นสายคณิตศาสตร์-สถิติที่สอนทีมเดียวกัน ส่วนอีก 3 วิชาแยกอิสระจากกัน"
+  }
+};
+
 var currentCourse = null;
+var currentTerm = null;
 
 function loadDone(courseKey){
-  try { return JSON.parse(localStorage.getItem("cedt-progress-" + courseKey)) || {}; } catch(e){ return {}; }
+  var done = {};
+  var defCount = (COURSES[courseKey] && COURSES[courseKey].defaultDoneCount) || 0;
+  for (var i = 0; i < defCount; i++) done[i] = true;
+  try {
+    var stored = JSON.parse(localStorage.getItem("cedt-progress-" + courseKey));
+    if (stored) for (var k in stored) done[k] = stored[k];
+  } catch(e){}
+  return done;
 }
 function saveDone(courseKey, done){
   try { localStorage.setItem("cedt-progress-" + courseKey, JSON.stringify(done)); } catch(e){}
 }
 
+function getProgress(key){
+  var c = COURSES[key];
+  var total = 0;
+  c.groups.forEach(function(g){ total += g.topics.length; });
+  var done = loadDone(key);
+  var count = 0;
+  for (var i = 0; i < total; i++){ if (done[i]) count++; }
+  return { count: count, total: total };
+}
+function progressBadge(key){
+  var p = getProgress(key);
+  return '<span class="node-progress' + (p.total && p.count === p.total ? ' complete' : '') + '">' + p.count + '/' + p.total + '</span>';
+}
+
+function showTerm(key){
+  currentTerm = key;
+  var t = TERMS[key];
+
+  document.getElementById("term-eyebrow").textContent = "CEDT · " + t.title;
+  document.getElementById("term-title").textContent = t.title + " Roadmap";
+  document.getElementById("term-lede").innerHTML = t.lede;
+
+  var trunkEl = document.getElementById("term-trunk");
+  trunkEl.innerHTML = t.sequence.map(function(key, i){
+    var c = COURSES[key];
+    var tag = i === 0 ? '<span class="tag start">เริ่มที่นี่</span>' : '<span class="chev">›</span>';
+    return '<div class="node' + (i === 0 ? ' active' : '') + '">' +
+      '<button class="node-card" onclick="showCourse(\'' + key + '\')">' +
+        '<div class="node-main"><span class="node-title">' + c.title + '</span><span class="node-code">' + c.code + '</span>' + progressBadge(key) + '</div>' +
+        tag +
+      '</button>' +
+    '</div>';
+  }).join("");
+
+  var branchLabelEl = document.getElementById("term-branch-label");
+  var branchRowEl = document.getElementById("term-branch-row");
+  if (t.parallel && t.parallel.length){
+    branchLabelEl.style.display = "block";
+    branchLabelEl.textContent = t.parallelLabel || "";
+    branchRowEl.innerHTML = t.parallel.map(function(key){
+      var c = COURSES[key];
+      return '<button class="node-card" onclick="showCourse(\'' + key + '\')">' +
+        '<div class="node-main"><span class="node-title">' + c.title + '</span><span class="node-code">' + c.code + '</span>' + progressBadge(key) + '</div>' +
+        '<span class="chev">›</span>' +
+      '</button>';
+    }).join("");
+  } else {
+    branchLabelEl.style.display = "none";
+    branchRowEl.innerHTML = "";
+  }
+
+  document.getElementById("term-note").innerHTML = '<b>หมายเหตุ:</b> ' + t.note;
+
+  showView("term");
+}
+
 function showCourse(key){
   currentCourse = key;
   var c = COURSES[key];
+  var t = TERMS[currentTerm];
 
-  document.getElementById("course-eyebrow").textContent = c.code + " · ปี 1 เทอม 1";
+  document.getElementById("course-eyebrow").textContent = c.code + " · " + (t ? t.title : "");
+  document.getElementById("course-back-btn").textContent = "← กลับไป " + (t ? t.title : "หน้าเทอม");
   document.getElementById("course-title").textContent = c.title;
   document.getElementById("course-lede").textContent = c.lede;
 
@@ -644,11 +1283,13 @@ function updateProgress(done, total){
   for (var i = 0; i < total; i++){ if (done[i]) count++; }
   document.getElementById("progress-label").textContent = count + " / " + total;
   document.getElementById("progress-fill").style.width = (total ? (count / total * 100) : 0) + "%";
+  var c = COURSES[currentCourse];
+  document.getElementById("course-title").textContent = c.title + " (" + count + "/" + total + ")";
 }
 
 function showView(name){
   document.getElementById("view-home").style.display = name === "home" ? "block" : "none";
-  document.getElementById("view-y11").style.display = name === "y11" ? "block" : "none";
+  document.getElementById("view-term").style.display = name === "term" ? "block" : "none";
   document.getElementById("view-course").style.display = name === "course" ? "block" : "none";
   window.scrollTo(0,0);
 }
