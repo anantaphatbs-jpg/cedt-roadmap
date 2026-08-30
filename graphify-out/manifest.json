@@ -1,22 +1,77 @@
 {
-  "rosen_ch10_11_graphs_trees_notes.md": {
-    "mtime": 1788062353.5334735,
+  ".caveman/config.json": {
+    "mtime": 1788064837.130687,
+    "ast_hash": "c884aec9def8d38c250c39c81a3f594a",
+    "semantic_hash": "c884aec9def8d38c250c39c81a3f594a"
+  },
+  ".claude/launch.json": {
+    "mtime": 1788064837.1309385,
+    "ast_hash": "bcc3c0ec89003d7359fd3923137c29ce",
+    "semantic_hash": "bcc3c0ec89003d7359fd3923137c29ce"
+  },
+  "intro/library.js": {
+    "mtime": 1788064837.1388035,
+    "ast_hash": "f53cabb720a67eb0c5d75a01efe6cda2",
+    "semantic_hash": "f53cabb720a67eb0c5d75a01efe6cda2"
+  },
+  "intro/scripts.js": {
+    "mtime": 1788064837.139138,
+    "ast_hash": "a3a376690fe70794e4d202827ac41442",
+    "semantic_hash": "a3a376690fe70794e4d202827ac41442"
+  },
+  "CLAUDE.md": {
+    "mtime": 1788064837.1313744,
+    "ast_hash": "339527dbb3aaf01d7ea78af5903b6f21",
+    "semantic_hash": "339527dbb3aaf01d7ea78af5903b6f21"
+  },
+  "dcl/digital_computer_logic_teaching_notes.md": {
+    "mtime": 1788064837.1317945,
+    "ast_hash": "f49ccdc42b1b0d5224dda75f7071f015",
+    "semantic_hash": "f49ccdc42b1b0d5224dda75f7071f015"
+  },
+  "discrete/discrete_structures_teaching_notes.md": {
+    "mtime": 1788064837.1321428,
+    "ast_hash": "3d291e7c1f4190cc6c622af5c0286e89",
+    "semantic_hash": "3d291e7c1f4190cc6c622af5c0286e89"
+  },
+  "discrete/rosen-notes/rosen_ch10_11_graphs_trees_notes.md": {
+    "mtime": 1788064837.132611,
     "ast_hash": "4d4fd313e2559915267ae079eb23da14",
     "semantic_hash": "4d4fd313e2559915267ae079eb23da14"
   },
-  "rosen_ch4_number_theory_notes.md": {
-    "mtime": 1788062353.5311298,
+  "discrete/rosen-notes/rosen_ch4_number_theory_notes.md": {
+    "mtime": 1788064837.132873,
     "ast_hash": "c6b4774f4a6228e79eb40aa6663aa9ae",
     "semantic_hash": "c6b4774f4a6228e79eb40aa6663aa9ae"
   },
-  "rosen_ch6_8_counting_notes.md": {
-    "mtime": 1788062353.5319326,
+  "discrete/rosen-notes/rosen_ch6_8_counting_notes.md": {
+    "mtime": 1788064837.133138,
     "ast_hash": "3e3e70d49166fce585eb05db13070209",
     "semantic_hash": "3e3e70d49166fce585eb05db13070209"
   },
-  "rosen_ch9_relations_notes.md": {
-    "mtime": 1788062353.5328162,
+  "discrete/rosen-notes/rosen_ch9_relations_notes.md": {
+    "mtime": 1788064837.133498,
     "ast_hash": "96249c284952b074eb1299989dfc1f60",
     "semantic_hash": "96249c284952b074eb1299989dfc1f60"
+  },
+  "dsa/dsa_teaching_notes.md": {
+    "mtime": 1788064837.1338212,
+    "ast_hash": "73d7b1947875b4052c1718db495bbb97",
+    "semantic_hash": "73d7b1947875b4052c1718db495bbb97"
+  },
+  "index.html": {
+    "mtime": 1788064837.138246,
+    "ast_hash": "bc1faf3c32882bfa798cb76cbd7d9e74",
+    "semantic_hash": "bc1faf3c32882bfa798cb76cbd7d9e74"
+  },
+  "intro/leopard_modified.html": {
+    "mtime": 1788064837.1386096,
+    "ast_hash": "20f1a3a7cade5cbfda2654aa013ff86d",
+    "semantic_hash": "20f1a3a7cade5cbfda2654aa013ff86d"
+  },
+  "intro/main.html": {
+    "mtime": 1788064837.1389692,
+    "ast_hash": "7ba86d4ab492181072d05e06f7b4c47a",
+    "semantic_hash": "7ba86d4ab492181072d05e06f7b4c47a"
   }
 }
